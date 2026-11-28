@@ -215,9 +215,11 @@ if(p.n==='Eva'){
  // Snow leopard: pale coat, rosette spots, rounded ears and thick ringed tail.
  ball(cream,0,.58,0,.37,.48,.31);ball(cream,0,1.18,.02,.43,.42,.34);
  
- for(let j=0;j<42;j++){const row=j%7,col=Math.floor(j/7)-3,x=col*.095+(row%2)*.035,y=.34+row*.105;ball(dark,x,y,.292,.035+(j%3)*.008,.045,.025)} for(let j=0;j<12;j++){const x=((j%4)-1.5)*.16,y=1.04+Math.floor(j/4)*.12;ball(dark,x,y,.337,.032,.04,.02)}
- const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.25,.48,-.12),new THREE.Vector3(.53,.34,-.25),new THREE.Vector3(.72,.52,-.34),new THREE.Vector3(.8,.82,-.34)]);add(new THREE.TubeGeometry(cv,24,.095,9),cream);
- for(let j=0;j<7;j++){const t=.12+j*.115;const pt=cv.getPoint(t);ball(dark,pt.x,pt.y,pt.z-.07,.075,.07,.035)}
+ [-1,1].forEach(k=>{ball(dark,k*.17,1.22,.355,.065,.085,.035);ball(white,k*.17,1.235,.389,.026,.032,.014)});
+ const bodyY=.58,rx=.37,ry=.48,rz=.31,count=14,golden=Math.PI*(3-Math.sqrt(5));
+ for(let j=0;j<count;j++){const yy=1-2*(j+.5)/count,rad=Math.sqrt(1-yy*yy),ang=j*golden,nx=Math.cos(ang)*rad,nz=Math.sin(ang)*rad,x=nx*rx,y=bodyY+yy*ry,z=nz*rz;const spot=ball(dark,x,y,z,.034,.038,.024);spot.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(nx/rx,yy/ry,nz/rz).normalize())}
+ const pts=[new THREE.Vector3(.25,.48,-.12),new THREE.Vector3(.49,.34,-.27),new THREE.Vector3(.69,.48,-.43),new THREE.Vector3(.79,.76,-.48),new THREE.Vector3(.72,.91,-.5)],cv=new THREE.CatmullRomCurve3(pts);add(new THREE.TubeGeometry(cv,40,.095,12),cream);
+ for(let j=1;j<=4;j++){const t=.18+j*.145,pt=cv.getPoint(t),tan=cv.getTangent(t).normalize(),band=add(new THREE.TorusGeometry(.094,.025,8,18),dark,pt.x,pt.y,pt.z);band.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),tan)}ball(white,.72,.91,-.5,.085,.085,.085);
 }
 const ring=add(new THREE.TorusGeometry(.4,.05,8,24),M({color:p.c,emissive:p.c,emissiveIntensity:1.1}),0,.05,0);ring.rotation.x=Math.PI/2;
 g.userData.ring=ring;g.userData.cur=new THREE.Vector3();g.userData.tgt=new THREE.Vector3();return g}
