@@ -92,7 +92,24 @@ m.position.set(x+dx,.4+base,z+dz);S.add(m);anim.push({m,e,ph:ph+j*2,cx:x+dx,cz:z
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const catIn=c=>`<polygon points="6,17 8,2 18,11" fill="${c}" stroke="#111" stroke-width="1.5"/><polygon points="34,17 32,2 22,11" fill="${c}" stroke="#111" stroke-width="1.5"/><rect x="6" y="9" width="28" height="25" rx="9" fill="#d5dbe8" stroke="#111" stroke-width="1.5"/><rect x="6" y="9" width="28" height="7" rx="3" fill="${c}" stroke="#111" stroke-width="1"/><rect x="9" y="17" width="22" height="8" rx="4" fill="#0b1020"/><circle cx="15" cy="21" r="2.6" fill="${c}"/><circle cx="25" cy="21" r="2.6" fill="${c}"/><circle cx="15" cy="21" r="1" fill="#fff"/><circle cx="25" cy="21" r="1" fill="#fff"/><rect x="14" y="28" width="12" height="3" rx="1" fill="#556"/><path d="M17 28v3M20 28v3M23 28v3" stroke="#d5dbe8"/><line x1="20" y1="9" x2="20" y2="3" stroke="#111" stroke-width="1.5"/><circle cx="20" cy="3" r="2" fill="${c}"/><circle cx="6" cy="26" r="2" fill="#888"/><circle cx="34" cy="26" r="2" fill="#888"/>`;
 const BANDY='<svg viewBox="0 0 40 40"><polygon points="8,12 10,2 18,9" fill="#a83322" stroke="#1a0b09" stroke-width="1.4"/><polygon points="32,12 30,2 22,9" fill="#a83322" stroke="#1a0b09" stroke-width="1.4"/><polygon points="9,12 31,12 24,31 16,31" fill="#b83b28" stroke="#1a0b09" stroke-width="1.5"/><polygon points="10.5,14 16.5,14 13.5,24" fill="#ffffff" stroke="#1a0b09" stroke-width="1.3"/><polygon points="29.5,14 23.5,14 26.5,24" fill="#ffffff" stroke="#1a0b09" stroke-width="1.3"/><rect x="9" y="8" width="22" height="4.5" rx="1.5" fill="#d99a92" stroke="#1a0b09" stroke-width="1.2"/><polygon points="14,8.3 16,10.2 14,12.1 12,10.2" fill="#ffdf4d" stroke="#1a0b09" stroke-width=".9"/><polygon points="20,8.3 22,10.2 20,12.1 18,10.2" fill="#ffdf4d" stroke="#1a0b09" stroke-width=".9"/><polygon points="26,8.3 28,10.2 26,12.1 24,10.2" fill="#ffdf4d" stroke="#1a0b09" stroke-width=".9"/><polygon points="20,16 22.2,19.5 20,23 17.8,19.5" fill="#ffdf4d" stroke="#1a0b09" stroke-width="1.2"/><rect x="10" y="31.5" width="20" height="5" rx="2.5" fill="#d99a92" stroke="#1a0b09" stroke-width="1.3"/><polygon points="14.5,32 16.5,34 14.5,36 12.5,34" fill="#ffdf4d" stroke="#1a0b09" stroke-width=".9"/><polygon points="20,32 22,34 20,36 18,34" fill="#ffdf4d" stroke="#1a0b09" stroke-width=".9"/><polygon points="25.5,32 27.5,34 25.5,36 23.5,34" fill="#ffdf4d" stroke="#1a0b09" stroke-width=".9"/></svg>';
-const BUDDY='<svg viewBox="0 0 40 40"><ellipse cx="6" cy="16" rx="6" ry="8" fill="#e8341c" stroke="#111"/><ellipse cx="34" cy="16" rx="6" ry="8" fill="#e8341c" stroke="#111"/><rect x="12" y="30" width="16" height="9" fill="#f0932b" stroke="#111"/><circle cx="20" cy="18" r="12.5" fill="#f0932b" stroke="#111" stroke-width="1.2"/><polygon points="10,12 19,17 10,21" fill="#fff" stroke="#d9391f" stroke-width="1.35" stroke-linejoin="round"/><polygon points="30,12 21,17 30,21" fill="#fff" stroke="#d9391f" stroke-width="1.35" stroke-linejoin="round"/><path d="M11 30q9 5 18 0" stroke="#7a3fd0" stroke-width="3" fill="none"/><circle cx="16" cy="32" r="1.3" fill="#3ec43e"/><circle cx="20" cy="33" r="1.3" fill="#9be31e"/><circle cx="24" cy="32" r="1.3" fill="#3ec43e"/></svg>';const WICKET='<svg viewBox="0 0 40 40"><circle cx="6" cy="14" r="3.5" fill="#e6b98c" stroke="#a87b4f"/><circle cx="34" cy="14" r="3.5" fill="#e6b98c" stroke="#a87b4f"/><line x1="20" y1="3" x2="20" y2="9" stroke="#8a97a6" stroke-width="1.2"/><circle cx="20" cy="3" r="2.2" fill="#e8805a"/><ellipse cx="20" cy="23" rx="14" ry="13" fill="#f1dfc4" stroke="#b08457" stroke-width="1.2"/><rect x="15.5" y="10" width="9" height="2.6" rx="1.3" fill="#aab4c2"/><ellipse cx="13.5" cy="23" rx="4.2" ry="5" fill="#1f2937"/><ellipse cx="26.5" cy="23" rx="4.2" ry="5" fill="#1f2937"/><ellipse cx="13.5" cy="23.5" rx="3" ry="3.8" fill="#72d3d0"/><ellipse cx="26.5" cy="23.5" rx="3" ry="3.8" fill="#72d3d0"/><circle cx="12.3" cy="21.5" r="1.3" fill="#fff"/><circle cx="25.3" cy="21.5" r="1.3" fill="#fff"/><polygon points="18.5,28.5 21.5,28.5 20,30.5" fill="#e8a6a0"/><path d="M18 32q2 1.5 4 0" fill="none" stroke="#7a5236"/><circle cx="8.5" cy="29" r="2" fill="#e8b4a6" opacity=".7"/><circle cx="31.5" cy="29" r="2" fill="#e8b4a6" opacity=".7"/></svg>';const ALIEN='<svg viewBox="0 0 40 40"><polygon points="7,16 9,4 18,11" fill="#1fa38a" stroke="#111"/><polygon points="33,16 31,4 22,11" fill="#1fa38a" stroke="#111"/><line x1="15" y1="10" x2="15" y2="5" stroke="#7a3" stroke-width="1.5"/><line x1="25" y1="10" x2="25" y2="5" stroke="#7a3" stroke-width="1.5"/><circle cx="15" cy="4" r="2.5" fill="#a43cf0"/><circle cx="25" cy="4" r="2.5" fill="#a43cf0"/><ellipse cx="20" cy="22" rx="15" ry="13" fill="#a6e22e" stroke="#111" stroke-width="1.5"/><ellipse cx="13.5" cy="22" rx="5" ry="5.5" fill="#1a0a33"/><ellipse cx="26.5" cy="22" rx="5" ry="5.5" fill="#1a0a33"/><circle cx="12" cy="20" r="1.5" fill="#fff"/><circle cx="25" cy="20" r="1.5" fill="#fff"/><circle cx="20" cy="27" r="1" fill="#ff9aa2"/><path d="M17 30q1.5 2 3 0q1.5 2 3 0" fill="none" stroke="#111"/></svg>';const catSVG=c=>c==='#ff8a1f'?BUDDY:c==='#b83b28'?BANDY:c==='#ffd23f'?WICKET:c==='#b05cff'?ALIEN:`<svg viewBox="0 0 40 40">${catIn(c)}</svg>`;
+const BUDDY='<svg viewBox="0 0 40 40"><ellipse cx="6" cy="16" rx="6" ry="8" fill="#e8341c" stroke="#111"/><ellipse cx="34" cy="16" rx="6" ry="8" fill="#e8341c" stroke="#111"/><rect x="12" y="30" width="16" height="9" fill="#f0932b" stroke="#111"/><circle cx="20" cy="18" r="12.5" fill="#f0932b" stroke="#111" stroke-width="1.2"/><polygon points="10,12 19,17 10,21" fill="#fff" stroke="#d9391f" stroke-width="1.35" stroke-linejoin="round"/><polygon points="30,12 21,17 30,21" fill="#fff" stroke="#d9391f" stroke-width="1.35" stroke-linejoin="round"/><path d="M11 30q9 5 18 0" stroke="#7a3fd0" stroke-width="3" fill="none"/><circle cx="16" cy="32" r="1.3" fill="#3ec43e"/><circle cx="20" cy="33" r="1.3" fill="#9be31e"/><circle cx="24" cy="32" r="1.3" fill="#3ec43e"/></svg>';const WICKET='<svg viewBox="0 0 40 40"><circle cx="6" cy="14" r="3.5" fill="#e6b98c" stroke="#a87b4f"/><circle cx="34" cy="14" r="3.5" fill="#e6b98c" stroke="#a87b4f"/><line x1="20" y1="3" x2="20" y2="9" stroke="#8a97a6" stroke-width="1.2"/><circle cx="20" cy="3" r="2.2" fill="#e8805a"/><ellipse cx="20" cy="23" rx="14" ry="13" fill="#f1dfc4" stroke="#b08457" stroke-width="1.2"/><rect x="15.5" y="10" width="9" height="2.6" rx="1.3" fill="#aab4c2"/><ellipse cx="13.5" cy="23" rx="4.2" ry="5" fill="#1f2937"/><ellipse cx="26.5" cy="23" rx="4.2" ry="5" fill="#1f2937"/><ellipse cx="13.5" cy="23.5" rx="3" ry="3.8" fill="#72d3d0"/><ellipse cx="26.5" cy="23.5" rx="3" ry="3.8" fill="#72d3d0"/><circle cx="12.3" cy="21.5" r="1.3" fill="#fff"/><circle cx="25.3" cy="21.5" r="1.3" fill="#fff"/><polygon points="18.5,28.5 21.5,28.5 20,30.5" fill="#e8a6a0"/><path d="M18 32q2 1.5 4 0" fill="none" stroke="#7a5236"/><circle cx="8.5" cy="29" r="2" fill="#e8b4a6" opacity=".7"/><circle cx="31.5" cy="29" r="2" fill="#e8b4a6" opacity=".7"/></svg>';const ALIEN='<svg viewBox="0 0 40 40"><polygon points="7,16 9,4 18,11" fill="#1fa38a" stroke="#111"/><polygon points="33,16 31,4 22,11" fill="#1fa38a" stroke="#111"/><line x1="15" y1="10" x2="15" y2="5" stroke="#7a3" stroke-width="1.5"/><line x1="25" y1="10" x2="25" y2="5" stroke="#7a3" stroke-width="1.5"/><circle cx="15" cy="4" r="2.5" fill="#a43cf0"/><circle cx="25" cy="4" r="2.5" fill="#a43cf0"/><ellipse cx="20" cy="22" rx="15" ry="13" fill="#a6e22e" stroke="#111" stroke-width="1.5"/><ellipse cx="13.5" cy="22" rx="5" ry="5.5" fill="#1a0a33"/><ellipse cx="26.5" cy="22" rx="5" ry="5.5" fill="#1a0a33"/><circle cx="12" cy="20" r="1.5" fill="#fff"/><circle cx="25" cy="20" r="1.5" fill="#fff"/><circle cx="20" cy="27" r="1" fill="#ff9aa2"/><path d="M17 30q1.5 2 3 0q1.5 2 3 0" fill="none" stroke="#111"/></svg>';const catSVG=c=>{
+const p=CATS.find(x=>x.c===c)||{n:'Buddy',c},n=p.n,base=p.c;
+const eye=n==='Chloe'?'<path d="M12 18c-4-5-10 0 0 8c10-8 4-13 0-8" fill="#54251b"/><path d="M28 18c-4-5-10 0 0 8c10-8 4-13 0-8" fill="#54251b"/>':n==='Lucy'?'<ellipse cx="12" cy="21" rx="4" ry="6" fill="#fff"/><ellipse cx="28" cy="21" rx="4" ry="6" fill="#fff"/><circle cx="12" cy="22" r="2" fill="#b14ac4"/><circle cx="28" cy="22" r="2" fill="#b14ac4"/>':'<ellipse cx="12" cy="21" rx="4" ry="5.5" fill="#fff"/><ellipse cx="28" cy="21" rx="4" ry="5.5" fill="#fff"/><circle cx="13" cy="21" r="2.2" fill="#20233a"/><circle cx="29" cy="21" r="2.2" fill="#20233a"/>';
+let extras='';
+if(n==='Eva')extras='<path d="M5 18Q-4 4 8 5Q16 5 17 17M35 18Q44 4 32 5Q24 5 23 17M6 27Q-2 38 12 35L18 28M34 27Q42 38 28 35L22 28" fill="#d98b32" stroke="#211b19" stroke-width="2"/>';
+if(n==='Violet')extras='<g fill="#7032b6" stroke="#30134f" stroke-width="1.5"><path d="M7 16L1 8L10 11L12 5L16 15M33 16L39 8L30 11L28 5L24 15"/></g>';
+if(n==='Chloe')extras='<path d="M5 13L8 5L16 12M35 13L32 5L24 12" fill="#9b6331" stroke="#392216" stroke-width="2"/><path d="M10 8l3 4m14-4l-3 4" stroke="#29202a" stroke-width="2"/>';
+if(n==='Molly')extras='<path d="M10 12L8 2L16 11M30 12L32 2L24 11" fill="#176db5" stroke="#153c67" stroke-width="2"/>';
+if(n==='Lucy')extras='<ellipse cx="20" cy="34" rx="15" ry="5" fill="#78502d" stroke="#263b27" stroke-width="2"/><path d="M9 33l4-4m7 5v-6m7 6l4-4" stroke="#e3b84b" stroke-width="2"/>';
+if(n==='Sophie')extras='<path d="M12 15Q4 -2 8 2Q16 0 17 15M28 15Q36 -2 32 2Q24 0 23 15" fill="#d7b995" stroke="#735039" stroke-width="2"/><path d="M9 6l4 8m14-8l-4 8" stroke="#ef9eae" stroke-width="2"/>';
+if(n==='Ellie')extras='<ellipse cx="7" cy="20" rx="7" ry="10" fill="#8ed5ff" stroke="#37658b"/><ellipse cx="33" cy="20" rx="7" ry="10" fill="#8ed5ff" stroke="#37658b"/><path d="M12 29h16" stroke="#25202a" stroke-width="4"/><path d="M16 8Q12 0 10 4M24 8Q28 0 30 4" fill="none" stroke="#25202a" stroke-width="1.5"/>';
+if(n==='Zoey')extras='<path d="M7 14Q4 4 13 8L16 14M33 14Q36 4 27 8L24 14" fill="#f4f4f4" stroke="#343943" stroke-width="2"/><g fill="#343943"><circle cx="7" cy="27" r="1.6"/><circle cx="33" cy="28" r="1.6"/><circle cx="20" cy="34" r="1.5"/><circle cx="13" cy="32" r="1.3"/></g>';
+if(n==='Buddy')extras='<path d="M5 18Q1 6 10 8L15 13M35 18Q39 6 30 8L25 13" fill="#e8341c" stroke="#9c2518" stroke-width="2"/>';
+if(n==='Bandy')extras='<path d="M7 12L11 4L17 12M33 12L29 4L23 12" fill="#8f291b" stroke="#1a0b09" stroke-width="2"/><path d="M8 9l24 0" stroke="#ffdf4d" stroke-width="2"/>';
+if(n==='Twilight')extras='<path d="M7 16L2 7L11 11L14 4L18 14M33 16L38 7L29 11L26 4L22 14" fill="#a43cf0" stroke="#30134f" stroke-width="1.5"/>';
+if(n==='Wicket')extras='<path d="M8 15L10 5L17 13M32 15L30 5L23 13" fill="#e6b98c" stroke="#43515f" stroke-width="2"/>';
+return `<svg viewBox="0 0 40 40" role="img" aria-label="${n}"><ellipse cx="20" cy="35" rx="11" ry="3" fill="#000" opacity=".18"/><path d="M11 28Q4 35 9 37M29 28Q36 35 31 37" stroke="${base}" stroke-width="5" stroke-linecap="round" fill="none"/>${extras}<ellipse cx="20" cy="25" rx="12" ry="12" fill="${base}" stroke="#211c27" stroke-width="1.5"/><ellipse cx="20" cy="16" rx="14" ry="12" fill="${n==='Zoey'||n==='Sophie'?'#f4eee4':base}" stroke="#211c27" stroke-width="1.5"/>${eye}<path d="M17 28q3 3 6 0" fill="none" stroke="#39212a" stroke-width="1.4" stroke-linecap="round"/>${n==='Zoey'?'<g fill="#343943"><circle cx="12" cy="15" r="1.3"/><circle cx="29" cy="17" r="1.4"/><circle cx="20" cy="10" r="1.2"/></g>':''}</svg>`;
+};
 function gen(){for(const[rg,sg]of[[5,3],[4,3],[4,2],[3,2],[2,1]])for(let t=0;t<1500;t++){const idx=[];for(let i=1;i<FIN;i++)idx.push(i);shuf(idx);const r=[];for(const i of idx)if(r.length<20&&r.every(x=>Math.abs(x-i)>=rg))r.push(i);if(r.length<20)continue;shuf(idx);const s=[];for(const i of idx)if(s.length<30&&!r.includes(i)&&s.every(x=>Math.abs(x-i)>=sg))s.push(i);if(s.length<30)continue;const b=Array(FIN+1).fill('');r.forEach(i=>b[i]='r');s.forEach(i=>b[i]='s');const f=[];for(let i=10;i<=100;i++)if(!b[i])f.push(i);shuf(f);const sp=[];for(const i of f)if(sp.length<4&&sp.every(x=>Math.abs(x-i)>=8))sp.push(i);sp.forEach((i,j)=>b[i]=j<2?'g':'d');return b}}
 let PARTY=null,CONF=[],DIE,die,anim=[],ENV,stars=[],R,S,CAM,yaw=0,pitch=.95,dist=9,over=false,fightView=null,camShake=0,session=0;const ctgt=new THREE.Vector3();
 let PATH=null;
@@ -139,36 +156,63 @@ add(new THREE.TubeGeometry(cv,24,.085,10),tb,0,0,0);add(new THREE.SphereGeometry
 const r=add(new THREE.TorusGeometry(.42,.05,8,24),M({color:0xff2d2d,emissive:0xff2d2d,emissiveIntensity:1.6}),0,.05,0,Math.PI/2);
 g.userData.ring=r;g.userData.cur=new THREE.Vector3();g.userData.tgt=new THREE.Vector3();return g}
 function friendMesh(p){
-const g=new THREE.Group(),M=o=>new THREE.MeshStandardMaterial(o),sp=r=>new THREE.SphereGeometry(r,14,10);
-const fur=M({color:p.c,roughness:.82}),light=M({color:p.n==='Zoey'?0xf5f6f7:0xf5eee4,roughness:.9}),dark=M({color:0x25202a,roughness:.9}),pink=M({color:0xf2a4ad}),eye=M({color:0xffffff}),iris=M({color:0x29202b}),accent=M({color:p.n==='Zoey'?0x343943:p.n==='Ellie'?0x222222:p.n==='Eva'?0xd88a32:p.n==='Lucy'?0x79502c:p.n==='Sophie'?0x8a5836:0x4b2a68,roughness:.8});
-const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o},ball=(mat,x,y,z,sx,sy,sz)=>add(sp(1),mat,x,y,z,sx,sy,sz);
-ball(fur,0,.57,0,.36,.48,.29);ball(light,0,1.18,.015,.43,.42,.34);
-[-1,1].forEach(k=>{ball(eye,k*.17,1.23,.305,.115,.15,.055);ball(iris,k*.17,1.22,.355,.055,.085,.025);ball(light,k*.17-.018,1.26,.38,.022,.03,.012);ball(fur,k*.23,.22,.02,.105,.22,.12);ball(fur,k*.19,.05,.06,.14,.08,.16)});
-ball(pink,0,1.04,.35,.075,.045,.035);
+const g=new THREE.Group(),M=o=>new THREE.MeshStandardMaterial(o),sp=(x,y,z)=>new THREE.SphereGeometry(1,18,14);
+const mat=(c,rough=.82)=>M({color:c,roughness:rough}),fur=mat(p.c),cream=mat(p.n==='Zoey'?0xf3f4f5:p.n==='Sophie'?0xf1e7d4:p.n==='Chloe'?0xd4a36a:p.c),dark=mat(0x29202a),pink=mat(0xe98c9d),white=new THREE.MeshBasicMaterial({color:0xffffff}),iris=mat(p.n==='Lucy'?0x9c39b8:p.n==='Chloe'?0x4b1710:p.n==='Violet'?0x211046:0x263b70);
+const add=(geo,ma,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,ma);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o},ball=(ma,x,y,z,sx,sy,sz)=>add(sp(),ma,x,y,z,sx,sy,sz);
+const limb=(x,y,z)=>{ball(fur,x,y,z,.12,.25,.13);ball(p.n==='Zoey'?cream:fur,x,y-.17,z+.02,.13,.09,.14)};
+const headMat=['Sophie','Zoey'].includes(p.n)?cream:fur;
+ball(fur,0,.58,0,.36,.48,.3);ball(headMat,0,1.18,.025,.43,.42,.34);
+[-1,1].forEach(k=>limb(k*.24,.34,.04));
+[-1,1].forEach(k=>ball(fur,k*.2,.08,.08,.15,.1,.17));
+// Eyes deliberately vary by character rather than using a shared robot face.
+const eyeY=p.n==='Ellie'?1.2:1.22;
+[-1,1].forEach(k=>{
+ const eyeW=p.n==='Chloe'?.13:p.n==='Violet'?.105:.12, eyeH=p.n==='Lucy'?.17:.145;
+ ball(white,k*.17,eyeY,.325,eyeW,eyeH,.045);
+ ball(iris,k*.17+.018,eyeY-.005,.365,.052,.075,.025);
+ ball(white,k*.17+.005,eyeY+.035,.388,.019,.025,.012);
+});
+ball(pink,0,1.04,.36,.065,.04,.025);
+const ear=(k,h=.25,w=.12,ma=fur)=>ball(ma,k*.27,1.53,.005,w,h,.09);
 if(p.n==='Eva'){
- [-1,1].forEach(k=>{ball(accent,k*.55,.92,-.02,.42,.48,.09);ball(fur,k*.55,.92,.045,.32,.38,.045);const a=add(new THREE.CylinderGeometry(.018,.012,.3,6),dark,k*.12,1.67,.08);a.rotation.z=-k*.45;ball(dark,k*.22,1.8,.08,.045,.045,.045)});
+ // Butterfly wings: four rounded orange-and-black patterned lobes.
+ [-1,1].forEach(k=>{ball(mat(0xd88a32),k*.55,.94,-.06,.39,.43,.075);ball(dark,k*.55,.94,.015,.29,.33,.025);ball(mat(0xf2b64a),k*.55,.94,.045,.22,.25,.018);});
+ [-1,1].forEach(k=>{const a=add(new THREE.CylinderGeometry(.012,.018,.23,7),dark,k*.12,1.67,.03);a.rotation.z=-k*.4;ball(dark,k*.18,1.79,.03,.035,.035,.035)});
+ ball(dark,0,1.1,.02,.12,.45,.13);
 }else if(p.n==='Violet'){
- [-1,1].forEach(k=>{for(let j=0;j<3;j++){const f=add(new THREE.ConeGeometry(.11,.28,7),accent,k*(.43+j*.035),1.25-j*.12,.02);f.rotation.z=k*.85}});
+ // Axolotl frills, broad purple head and curled tail.
+ [-1,1].forEach(k=>{for(let j=0;j<3;j++){const f=add(new THREE.ConeGeometry(.105,.29,8),mat(0x6230b3),k*(.42+j*.035),1.25-j*.13,-.015);f.rotation.z=k*.9;ball(pink,k*(.44+j*.035),1.25-j*.13,.055,.045,.055,.035)}});
+ ball(mat(0x7625a7),0,.6,-.31,.17,.16,.26);
 }else if(p.n==='Chloe'){
- [-1,1].forEach(k=>{ball(accent,k*.3,1.53,0,.13,.12,.12);for(let j=0;j<3;j++){const stripe=add(new THREE.ConeGeometry(.035,.18,5),dark,k*.2,1.42-j*.16,.27);stripe.rotation.z=k*.28}});
+ // Tiger ears, stripes and warm amber coat; heart-shaped eye markings.
+ [-1,1].forEach(k=>{ear(k,.16,.14,mat(0x8b542d));for(let j=0;j<3;j++){const stripe=add(new THREE.ConeGeometry(.04,.2,5),dark,k*.22,1.43-j*.14,.28);stripe.rotation.z=k*.3}});
+ ball(mat(0x9b6331),0,.58,-.02,.36,.46,.29);
 }else if(p.n==='Molly'){
- [-1,1].forEach(k=>{const h=add(new THREE.ConeGeometry(.095,.34,7),accent,k*.23,1.66,-.01);h.rotation.z=-k*.18;ball(fur,k*.46,1.18,.02,.18,.12,.12)});
- const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.22,.45,-.12),new THREE.Vector3(.5,.35,-.2),new THREE.Vector3(.56,.65,-.25),new THREE.Vector3(.38,.72,-.25)]);add(new THREE.TubeGeometry(cv,16,.055,7),fur,0,0,0);
+ [-1,1].forEach(k=>{const h=add(new THREE.ConeGeometry(.105,.36,8),mat(0x1764a7),k*.23,1.65,0);h.rotation.z=-k*.16;ball(mat(0x1764a7),k*.47,1.16,.01,.19,.12,.13)});
+ const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.24,.48,-.1),new THREE.Vector3(.53,.35,-.2),new THREE.Vector3(.62,.65,-.24),new THREE.Vector3(.43,.76,-.25)]);add(new THREE.TubeGeometry(cv,20,.06,8),fur);
 }else if(p.n==='Lucy'){
- ball(accent,0,.62,-.22,.42,.38,.2);ball(light,0,.62,-.035,.34,.3,.06);
- [-1,1].forEach(k=>ball(fur,k*.3,1.48,0,.13,.12,.1));
+ // Turtle shell, segmented belly and stubby turtle head.
+ ball(mat(0x70452c),0,.58,-.22,.42,.39,.23);ball(mat(0xd9a43a),0,.58,.015,.34,.3,.08);
+ [-1,1].forEach(k=>{ball(mat(0x287e36),k*.31,1.48,0,.14,.13,.12);ball(mat(0x287e36),k*.31,.37,.08,.18,.14,.2)});
 }else if(p.n==='Sophie'){
- [-1,1].forEach(k=>{ball(fur,k*.2,1.68,-.015,.105,.32,.09);ball(pink,k*.2,1.69,.07,.052,.24,.025)});
- ball(accent,-.25,1.2,.25,.16,.2,.06);ball(light,0,.42,-.3,.13,.13,.13);
+ // Long rabbit ears with pink inner panels and a soft muzzle.
+ [-1,1].forEach(k=>{ball(mat(0x8c5b39),k*.22,1.68,-.015,.105,.34,.09);ball(pink,k*.22,1.68,.065,.052,.26,.025)});
+ ball(cream,0,1.02,.31,.19,.14,.1);ball(mat(0x8c5b39),-.25,1.17,.24,.13,.17,.08);ball(cream,0,.42,-.3,.13,.13,.13);
 }else if(p.n==='Ellie'){
- for(let j=0;j<3;j++){const stripe=add(new THREE.TorusGeometry(.34,.045,6,18),dark,0,.58+j*.17,0);stripe.rotation.x=Math.PI/2}
- [-1,1].forEach(k=>{ball(M({color:0x83c9f5,transparent:true,opacity:.72,roughness:.3}),k*.48,.88,-.08,.24,.34,.055);const a=add(new THREE.CylinderGeometry(.015,.015,.2,6),dark,k*.13,1.63,.04);a.rotation.z=-k*.4;ball(dark,k*.18,1.74,.04,.035,.035,.035)});
+ // Bee body, clear black bands, bright wings and antennae.
+ ball(mat(0xf0c52d),0,.58,0,.36,.48,.3);
+ for(let j=0;j<3;j++){const stripe=add(new THREE.TorusGeometry(.31,.045,8,24),dark,0,.37+j*.19,0);stripe.rotation.x=Math.PI/2}
+ [-1,1].forEach(k=>{ball(mat(0x8ed4ff,.3),k*.48,.91,-.08,.25,.34,.045);const a=add(new THREE.CylinderGeometry(.014,.014,.2,7),dark,k*.13,1.65,.04);a.rotation.z=-k*.4;ball(dark,k*.18,1.75,.04,.035,.035,.035)});
 }else if(p.n==='Zoey'){
- [-1,1].forEach(k=>{ball(light,k*.29,1.52,0,.12,.13,.1);ball(accent,k*.27,1.46,.22,.045,.035,.02)});
- for(let j=0;j<10;j++){const a=j*2.4,r=.26;ball(accent,Math.cos(a)*r,.48+(j%3)*.16,Math.sin(a)*r*.65,.045,.045,.035)}
- const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.25,.48,-.12),new THREE.Vector3(.52,.34,-.24),new THREE.Vector3(.7,.5,-.32),new THREE.Vector3(.78,.78,-.34)]);add(new THREE.TubeGeometry(cv,18,.09,8),light,0,0,0);for(let j=0;j<4;j++)ball(accent,.48+j*.07,.43+j*.075,-.25,.035,.035,.035);
+ // Snow leopard: pale coat, rosette spots, rounded ears and thick ringed tail.
+ ball(cream,0,.58,0,.37,.48,.31);ball(cream,0,1.18,.02,.43,.42,.34);
+ [-1,1].forEach(k=>{ball(cream,k*.29,1.5,0,.13,.14,.1);ball(dark,k*.29,1.5,.085,.07,.075,.025)});
+ for(let j=0;j<13;j++){const a=j*2.4,r=.29;ball(dark,Math.cos(a)*r,.42+(j%4)*.17,Math.sin(a)*r*.7,.045,.045,.026)}
+ const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.25,.48,-.12),new THREE.Vector3(.53,.34,-.25),new THREE.Vector3(.72,.52,-.34),new THREE.Vector3(.8,.82,-.34)]);add(new THREE.TubeGeometry(cv,24,.095,9),cream);
+ for(let j=0;j<4;j++)ball(dark,.48+j*.075,.42+j*.09,-.25,.045,.045,.035);
 }
-const ring=add(new THREE.TorusGeometry(.4,.05,8,24),M({color:p.c,emissive:p.c,emissiveIntensity:1.2}),0,.05,0);ring.rotation.x=Math.PI/2;g.userData.ring=ring;g.userData.cur=new THREE.Vector3();g.userData.tgt=new THREE.Vector3();return g}
+const ring=add(new THREE.TorusGeometry(.4,.05,8,24),M({color:p.c,emissive:p.c,emissiveIntensity:1.1}),0,.05,0);ring.rotation.x=Math.PI/2;
+g.userData.ring=ring;g.userData.cur=new THREE.Vector3();g.userData.tgt=new THREE.Vector3();return g}
 function catMesh(c){const g=new THREE.Group(),M=(o)=>new THREE.MeshStandardMaterial(o),m=M({color:c,metalness:.6,roughness:.35}),s=M({color:0xcfd6e4,metalness:.8,roughness:.3}),d=M({color:0x0b1020}),e=M({color:c,emissive:c,emissiveIntensity:1.6});
 const add=(geo,mat,x,y,z,rx=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,0,rz);g.add(o);return o};
 add(new THREE.CylinderGeometry(.22,.3,.55,12),s,0,.45,0);add(new THREE.BoxGeometry(.34,.3,.1),m,0,.5,.24);
