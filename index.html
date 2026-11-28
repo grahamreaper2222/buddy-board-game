@@ -166,12 +166,7 @@ ball(fur,0,.58,0,.36,.48,.3);ball(headMat,0,1.18,.025,.43,.42,.34);
 [-1,1].forEach(k=>ball(fur,k*.2,.08,.08,.15,.1,.17));
 // Eyes deliberately vary by character rather than using a shared robot face.
 const eyeY=p.n==='Ellie'?1.2:1.22;
-[-1,1].forEach(k=>{
- const eyeW=p.n==='Chloe'?.13:p.n==='Violet'?.105:.12, eyeH=p.n==='Lucy'?.17:.145;
- ball(white,k*.17,eyeY,.325,eyeW,eyeH,.045);
- ball(iris,k*.17+.018,eyeY-.005,.365,.052,.075,.025);
- ball(white,k*.17+.005,eyeY+.035,.388,.019,.025,.012);
-});
+if(!['Sophie','Zoey','Lucy','Violet','Chloe','Molly'].includes(p.n))[-1,1].forEach(k=>{ball(white,k*.17,eyeY,.325,.12,.145,.045);ball(iris,k*.17+.018,eyeY-.005,.365,.052,.075,.025);ball(white,k*.17+.005,eyeY+.035,.388,.019,.025,.012)});
 ball(pink,0,1.04,.36,.065,.04,.025);if(p.n==='Violet'){
  const frame=mat(0x21152d);[-1,1].forEach(k=>add(new THREE.TorusGeometry(.17,.024,7,22),frame,k*.17,1.22,.39));add(new THREE.BoxGeometry(.12,.035,.035),frame,0,1.22,.39);
  [-1,1].forEach(k=>{const sh=new THREE.Shape();if(k<0){sh.moveTo(.05,.1);sh.lineTo(-.06,0);sh.lineTo(.05,-.1)}else{sh.moveTo(-.05,.1);sh.lineTo(.06,0);sh.lineTo(-.05,-.1)}add(new THREE.ShapeGeometry(sh),dark,k*.17,1.22,.405)});
