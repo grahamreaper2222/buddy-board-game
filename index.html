@@ -161,7 +161,7 @@ const mat=(c,rough=.82)=>M({color:c,roughness:rough}),fur=mat(p.c),cream=mat(p.n
 const add=(geo,ma,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,ma);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o},ball=(ma,x,y,z,sx,sy,sz)=>add(sp(),ma,x,y,z,sx,sy,sz);
 const limb=(x,y,z)=>{ball(fur,x,y,z,.12,.25,.13);ball(p.n==='Zoey'?cream:fur,x,y-.17,z+.02,.13,.09,.14)};
 const headMat=['Sophie','Zoey'].includes(p.n)?cream:fur;
-ball(fur,0,.58,0,.36,.48,.3);ball(headMat,0,1.18,.025,.43,.42,.34);
+ball(fur,0,.58,0,.36,p.n==='Lucy'?.36:.48,.3);ball(headMat,0,1.18,.025,.43,p.n==='Lucy'?.3:.42,.34);
 [-1,1].forEach(k=>limb(k*.24,.34,.04));
 [-1,1].forEach(k=>ball(fur,k*.2,.08,.08,.15,.1,.17));
 // Eyes deliberately vary by character rather than using a shared robot face.
@@ -198,8 +198,8 @@ if(p.n==='Eva'){
  const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.24,.48,-.1),new THREE.Vector3(.53,.35,-.2),new THREE.Vector3(.62,.65,-.24),new THREE.Vector3(.43,.76,-.25)]);add(new THREE.TubeGeometry(cv,20,.06,8),fur);
 }else if(p.n==='Lucy'){
  // Turtle with a broad green head and little beak-like muzzle.
- ball(mat(0x287e36),0,1.19,.08,.5,.35,.38);ball(mat(0x287e36),0,1.0,.37,.19,.11,.1);[-1,1].forEach(k=>{ball(white,k*.18,1.25,.425,.105,.13,.035);ball(mat(0x172b19),k*.18,1.25,.46,.045,.075,.025);ball(white,k*.18-.012,1.29,.48,.018,.025,.012)});ball(mat(0x70452c),0,.58,-.22,.42,.39,.23);ball(mat(0xd9a43a),0,.58,.015,.34,.3,.08);
- [-1,1].forEach(k=>{ball(mat(0x287e36),k*.31,1.48,0,.14,.13,.12);ball(mat(0x287e36),k*.31,.37,.08,.18,.14,.2)});
+ ball(mat(0x287e36),0,1.13,.12,.48,.29,.38);ball(mat(0x287e36),0,1.02,.43,.2,.085,.12);[-1,1].forEach(k=>{ball(white,k*.145,1.19,.48,.075,.095,.035);ball(mat(0x172b19),k*.145,1.19,.515,.035,.06,.018);ball(white,k*.155-.012,1.22,.53,.012,.018,.008)});ball(mat(0x70452c),0,.58,-.22,.48,.39,.48);ball(mat(0xd9a43a),0,.58,.18,.39,.29,.31);
+ [-1,1].forEach(k=>{ball(mat(0x287e36),k*.39,.36,.22,.19,.14,.28);ball(mat(0x287e36),k*.39,.34,-.25,.18,.13,.22)});
 }else if(p.n==='Sophie'){
  // Long rabbit ears, pink inner panels and a distinct brown body patch.
  [-1,1].forEach(k=>{ball(white,k*.17,1.22,.38,.105,.14,.035);ball(mat(0x34231c),k*.17,1.22,.415,.055,.09,.025);ball(white,k*.185,1.255,.44,.018,.025,.012)});
