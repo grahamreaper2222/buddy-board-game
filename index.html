@@ -172,7 +172,16 @@ const eyeY=p.n==='Ellie'?1.2:1.22;
  ball(iris,k*.17+.018,eyeY-.005,.365,.052,.075,.025);
  ball(white,k*.17+.005,eyeY+.035,.388,.019,.025,.012);
 });
-ball(pink,0,1.04,.36,.065,.04,.025);
+ball(pink,0,1.04,.36,.065,.04,.025);if(p.n==='Violet'){
+ const frame=mat(0x21152d);[-1,1].forEach(k=>add(new THREE.TorusGeometry(.17,.024,7,22),frame,k*.17,1.22,.39));add(new THREE.BoxGeometry(.12,.035,.035),frame,0,1.22,.39);
+ [-1,1].forEach(k=>{const sh=new THREE.Shape();if(k<0){sh.moveTo(.05,.1);sh.lineTo(-.06,0);sh.lineTo(.05,-.1)}else{sh.moveTo(-.05,.1);sh.lineTo(.06,0);sh.lineTo(-.05,-.1)}add(new THREE.ShapeGeometry(sh),dark,k*.17,1.22,.405)});
+}else if(p.n==='Chloe'){
+ const sh=new THREE.Shape();sh.moveTo(0,-.1);sh.bezierCurveTo(-.22,-.27,-.27,.03,-.12,.12);sh.bezierCurveTo(-.05,.17,0,.1,0,.08);sh.bezierCurveTo(.08,.18,.25,.12,.22,-.02);sh.bezierCurveTo(.2,-.13,.08,-.2,0,-.1);
+ [-1,1].forEach(k=>add(new THREE.ShapeGeometry(sh),mat(0x54201c),k*.17,1.22,.405));
+}else if(p.n==='Molly'){
+ [-1,1].forEach(k=>{add(new THREE.BoxGeometry(.16,.035,.035),dark,k*.17,1.22,.405);add(new THREE.BoxGeometry(.035,.16,.035),dark,k*.17,1.22,.405)});
+}
+
 const ear=(k,h=.25,w=.12,ma=fur)=>ball(ma,k*.27,1.53,.005,w,h,.09);
 if(p.n==='Eva'){
  // Butterfly wings: four rounded orange-and-black patterned lobes.
@@ -188,14 +197,17 @@ if(p.n==='Eva'){
  [-1,1].forEach(k=>{ear(k,.16,.14,mat(0x8b542d));for(let j=0;j<3;j++){const stripe=add(new THREE.ConeGeometry(.04,.2,5),dark,k*.22,1.43-j*.14,.28);stripe.rotation.z=k*.3}});
  ball(mat(0x9b6331),0,.58,-.02,.36,.46,.29);
 }else if(p.n==='Molly'){
- [-1,1].forEach(k=>{const h=add(new THREE.ConeGeometry(.105,.36,8),mat(0x1764a7),k*.23,1.65,0);h.rotation.z=-k*.16;ball(mat(0x1764a7),k*.47,1.16,.01,.19,.12,.13)});
+ // Cow ears, horns, black patches and pink muzzle.
+ [-1,1].forEach(k=>{const h=add(new THREE.ConeGeometry(.065,.2,8),mat(0xf1dfc4),k*.2,1.62,0);h.rotation.z=-k*.12;ball(mat(0xf1dfc4),k*.43,1.34,0,.19,.09,.13)});
+ ball(mat(0x242126),-.27,1.3,.23,.15,.2,.08);ball(mat(0x242126),.28,1.08,.23,.13,.17,.07);ball(pink,0,1.02,.36,.17,.09,.07);
  const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.24,.48,-.1),new THREE.Vector3(.53,.35,-.2),new THREE.Vector3(.62,.65,-.24),new THREE.Vector3(.43,.76,-.25)]);add(new THREE.TubeGeometry(cv,20,.06,8),fur);
 }else if(p.n==='Lucy'){
- // Turtle shell, segmented belly and stubby turtle head.
- ball(mat(0x70452c),0,.58,-.22,.42,.39,.23);ball(mat(0xd9a43a),0,.58,.015,.34,.3,.08);
+ // Turtle with a broad green head and little beak-like muzzle.
+ ball(mat(0x287e36),0,1.19,.08,.5,.35,.38);ball(mat(0x287e36),0,1.0,.37,.19,.11,.1);ball(mat(0x70452c),0,.58,-.22,.42,.39,.23);ball(mat(0xd9a43a),0,.58,.015,.34,.3,.08);
  [-1,1].forEach(k=>{ball(mat(0x287e36),k*.31,1.48,0,.14,.13,.12);ball(mat(0x287e36),k*.31,.37,.08,.18,.14,.2)});
 }else if(p.n==='Sophie'){
- // Long rabbit ears with pink inner panels and a soft muzzle.
+ // Long rabbit ears, pink inner panels and a distinct brown body patch.
+ ball(mat(0x8c5b39),-.22,.58,.255,.18,.25,.075);
  [-1,1].forEach(k=>{ball(mat(0x8c5b39),k*.22,1.68,-.015,.105,.34,.09);ball(pink,k*.22,1.68,.065,.052,.26,.025)});
  ball(cream,0,1.02,.31,.19,.14,.1);ball(mat(0x8c5b39),-.25,1.17,.24,.13,.17,.08);ball(cream,0,.42,-.3,.13,.13,.13);
 }else if(p.n==='Ellie'){
@@ -207,7 +219,7 @@ if(p.n==='Eva'){
  // Snow leopard: pale coat, rosette spots, rounded ears and thick ringed tail.
  ball(cream,0,.58,0,.37,.48,.31);ball(cream,0,1.18,.02,.43,.42,.34);
  [-1,1].forEach(k=>{ball(cream,k*.29,1.5,0,.13,.14,.1);ball(dark,k*.29,1.5,.085,.07,.075,.025)});
- for(let j=0;j<13;j++){const a=j*2.4,r=.29;ball(dark,Math.cos(a)*r,.42+(j%4)*.17,Math.sin(a)*r*.7,.045,.045,.026)}
+ for(let j=0;j<32;j++){const a=j*2.4,r=.24+(j%4)*.035;ball(dark,Math.cos(a)*r,.42+(j%4)*.17,Math.sin(a)*r*.7,.045,.045,.026)}
  const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.25,.48,-.12),new THREE.Vector3(.53,.34,-.25),new THREE.Vector3(.72,.52,-.34),new THREE.Vector3(.8,.82,-.34)]);add(new THREE.TubeGeometry(cv,24,.095,9),cream);
  for(let j=0;j<4;j++)ball(dark,.48+j*.075,.42+j*.09,-.25,.045,.045,.035);
 }
