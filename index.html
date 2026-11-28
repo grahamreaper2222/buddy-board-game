@@ -220,7 +220,7 @@ if(p.n==='Eva'){
  // Snow leopard: pale coat, rosette spots, rounded ears and thick ringed tail.
  ball(cream,0,.58,0,.37,.48,.31);ball(cream,0,1.18,.02,.43,.42,.34);
  
- for(let j=0;j<32;j++){const a=j*2.4,r=.24+(j%4)*.035;ball(dark,Math.cos(a)*r,.42+(j%4)*.17,Math.sin(a)*r*.7,.045,.045,.026)}
+ for(let j=0;j<42;j++){const row=j%7,col=Math.floor(j/7)-3,x=col*.095+(row%2)*.035,y=.34+row*.105;ball(dark,x,y,.292,.035+(j%3)*.008,.045,.025)} for(let j=0;j<12;j++){const x=((j%4)-1.5)*.16,y=1.04+Math.floor(j/4)*.12;ball(dark,x,y,.337,.032,.04,.02)}
  const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.25,.48,-.12),new THREE.Vector3(.53,.34,-.25),new THREE.Vector3(.72,.52,-.34),new THREE.Vector3(.8,.82,-.34)]);add(new THREE.TubeGeometry(cv,24,.095,9),cream);
  for(let j=0;j<7;j++){const t=.12+j*.115;const pt=cv.getPoint(t);ball(dark,pt.x,pt.y,pt.z-.07,.075,.07,.035)}
 }
