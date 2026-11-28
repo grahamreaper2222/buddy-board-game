@@ -162,8 +162,7 @@ const add=(geo,ma,x,y,z,sx=1,sy=1,sz=1)=>{const o=new THREE.Mesh(geo,ma);o.posit
 const limb=(x,y,z)=>{ball(fur,x,y,z,.12,.25,.13);ball(p.n==='Zoey'?cream:fur,x,y-.17,z+.02,.13,.09,.14)};
 const headMat=['Sophie','Zoey'].includes(p.n)?cream:fur;
 ball(fur,0,.58,0,.36,p.n==='Lucy'?.36:.48,.3);ball(headMat,0,1.18,.025,.43,p.n==='Lucy'?.3:.42,.34);
-[-1,1].forEach(k=>limb(k*.24,.34,.04));
-[-1,1].forEach(k=>ball(fur,k*.2,.08,.08,.15,.1,.17));
+if(p.n!=='Lucy'){[-1,1].forEach(k=>limb(k*.24,.34,.04));[-1,1].forEach(k=>ball(fur,k*.2,.08,.08,.15,.1,.17));}
 // Eyes deliberately vary by character rather than using a shared robot face.
 const eyeY=p.n==='Ellie'?1.2:1.22;
 if(!['Sophie','Zoey','Lucy','Violet','Chloe','Molly'].includes(p.n))[-1,1].forEach(k=>{ball(white,k*.17,eyeY,.325,.12,.145,.045);ball(iris,k*.17+.018,eyeY-.005,.365,.052,.075,.025);ball(white,k*.17+.005,eyeY+.035,.388,.019,.025,.012)});
@@ -215,7 +214,7 @@ if(p.n==='Eva'){
  // Snow leopard: pale coat, rosette spots, rounded ears and thick ringed tail.
  ball(cream,0,.58,0,.37,.48,.31);ball(cream,0,1.18,.02,.43,.42,.34);
  
- [-1,1].forEach(k=>{ball(dark,k*.17,1.22,.355,.065,.085,.035);ball(white,k*.17,1.235,.389,.026,.032,.014)});
+ [-1,1].forEach(k=>{ball(dark,k*.17,1.22,.355,.065,.085,.035);ball(white,k*.17,1.235,.389,.026,.032,.014);ball(cream,k*.29,1.49,-.015,.13,.14,.11);ball(dark,k*.29,1.49,.075,.07,.075,.035)});
  const bodyY=.58,rx=.37,ry=.48,rz=.31,count=14,golden=Math.PI*(3-Math.sqrt(5));
  for(let j=0;j<count;j++){const yy=1-2*(j+.5)/count,rad=Math.sqrt(1-yy*yy),ang=j*golden,nx=Math.cos(ang)*rad,nz=Math.sin(ang)*rad,x=nx*rx,y=bodyY+yy*ry,z=nz*rz;const spot=ball(dark,x,y,z,.034,.038,.024);spot.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(nx/rx,yy/ry,nz/rz).normalize())}
  const pts=[new THREE.Vector3(.25,.48,-.12),new THREE.Vector3(.49,.34,-.27),new THREE.Vector3(.69,.48,-.43),new THREE.Vector3(.79,.76,-.48),new THREE.Vector3(.72,.91,-.5)],cv=new THREE.CatmullRomCurve3(pts);add(new THREE.TubeGeometry(cv,40,.095,12),cream);
