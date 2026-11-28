@@ -1,0 +1,11 @@
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+.gradle/
+build/
+app/build/
+node_modules/
