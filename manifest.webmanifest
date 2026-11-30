@@ -1,7 +1,7 @@
 {
-  "name": "Buddy and Twilight’s Battle Race",
+  "name": "Buddy Board Game",
   "short_name": "Buddy Board Game",
-  "description": "A colourful multiplayer board game starring Buddy, Twilight and their friends.",
+  "description": "A colourful multiplayer board game starring Buddy and friends.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
