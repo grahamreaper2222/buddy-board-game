@@ -80,7 +80,24 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 #ov.card-screen .cards-scroll.can-down .scroll-cue.down{display:block;bottom:2px}
 @media(max-height:500px){#ov.setup-screen h1{font-size:clamp(20px,4vh,30px)}#ov.setup-screen .setup-heading>div{font-size:clamp(13px,2.6vh,18px)}#ov.setup-screen .pick svg{width:38px;height:38px}#ov.setup-screen .pick{padding:3px 2px;font-size:13px}#ov.setup-screen .md{padding:4px;font-size:12px;margin-top:3px}#ov.setup-screen .setup-actions #st{min-height:42px;padding:7px 14px;font-size:15px}#ov.setup-screen .setup-options .md{padding:6px 8px;font-size:12px}}
 @media(orientation:landscape) and (max-height:600px){.ov{gap:8px;padding:8px}.ov h1{font-size:clamp(22px,4vh,36px)}.pick svg{width:48px;height:48px}.pick{padding:5px}.grid{max-width:520px}.md{padding:6px}.big{padding:8px 20px}}
-.setup-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;width:min(980px,98vw);margin:6px auto}.setup-options{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;align-items:center}.setup-options .md{white-space:nowrap;padding:10px 12px}.setup-actions #st{min-width:150px;min-height:54px;font-size:1.12rem;white-space:nowrap}@media(max-width:760px){.setup-actions{flex-wrap:wrap}.setup-options{flex-wrap:wrap;width:100%}.setup-actions #st{min-width:145px;min-height:50px}}</style></head><body><div id="app">
+.setup-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;width:min(980px,98vw);margin:6px auto}.setup-options{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;align-items:center}.setup-options .md{white-space:nowrap;padding:10px 12px}.setup-actions #st{min-width:150px;min-height:54px;font-size:1.12rem;white-space:nowrap}@media(max-width:760px){.setup-actions{flex-wrap:wrap}.setup-options{flex-wrap:wrap;width:100%}.setup-actions #st{min-width:145px;min-height:50px}}
+/* Final gameplay HUD sizing overrides: keep these last so mobile rules cannot undo them. */
+#top #who{display:flex!important;flex:0 1 auto;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:9px;white-space:nowrap;min-width:0}
+#top #who>span{display:inline-block;white-space:nowrap}
+#top #who>small{display:inline-block!important;font-size:clamp(11px,2.6vw,15px);white-space:nowrap;opacity:.9}
+#bottom{box-sizing:border-box;min-height:0;padding:5px 7px!important;gap:6px!important}
+#bottom #dice{flex:0 0 42px;width:42px!important;font-size:36px!important;line-height:1}
+#bottom #roll{flex:0 0 auto;font-size:15px!important;padding:9px 12px!important;min-height:0;line-height:1.15}
+#bottom #msg{flex:1 1 auto;min-width:0;min-height:26px!important;font-size:12px!important;line-height:1.2}
+#bottom #bmbtn{flex:0 0 auto;font-size:13px;padding:7px 9px}
+@media(max-width:600px){
+ #bottom{padding:4px 5px!important;gap:4px!important}
+ #bottom #dice{flex-basis:36px;width:36px!important;font-size:31px!important}
+ #bottom #roll{font-size:13px!important;padding:8px 10px!important}
+ #bottom #msg{font-size:11px!important;min-height:23px!important}
+ #bottom #bmbtn{font-size:12px;padding:6px 7px}
+}
+</style></head><body><div id="app">
 <div id="top"><div class="av" id="av"></div><div id="who"></div><div id="hand"></div><div id="score"></div></div>
 <div id="wrap"><div id="menu"><button id="mbtn">☰ Menu</button><div id="mlist"><button id="view">🔭 Overview</button><button id="snd">🔊 Sound on</button><button id="vc">🗣️ Voices on</button><button id="mus">🎵 Music on</button><button id="spd">🐢 Speed: Relaxed</button><button id="hlp">❓ How to play</button><button id="sav">💾 Save game</button><button id="restart">🔄 Restart game</button><button id="mainmenu">🏠 Go back to the main menu</button></div></div></div>
 <div id="bottom"><div id="dice">🎲</div><button id="roll">ROLL</button><div id="msg"></div><button id="bmbtn" aria-label="Open game menu">☰ Menu</button></div></div>
