@@ -1,4 +1,4 @@
-const CACHE_NAME = "buddy-board-shell-v8";
+const CACHE_NAME = "buddy-board-shell-v9";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./buddy-board-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
