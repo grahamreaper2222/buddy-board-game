@@ -104,6 +104,23 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 #top #who>span,#top #who>small{display:inline-block!important;flex:0 0 auto!important;width:auto!important;white-space:nowrap!important;line-height:1.2}
 #top #who>small{font-size:clamp(12px,2.8vw,16px)!important;margin:0!important}
 @media(max-width:600px){#top #who{gap:7px!important}#top #who>small{font-size:12px!important}}
+
+/* Put the all-player position strip beside the current-turn area, not on its own row. */
+#top{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;row-gap:4px}
+#top #av{flex:0 0 36px;width:36px;height:36px}
+#top #who{order:2;flex:0 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;white-space:nowrap}
+#top #score{order:3;display:flex;flex:0 0 auto;width:auto;max-width:100%;gap:5px;margin-left:auto;white-space:nowrap;align-items:center}
+#top #score span{display:flex;align-items:center;gap:2px;font-size:11px;white-space:nowrap}
+#top #score svg{width:18px;height:18px;flex:0 0 18px}
+#top #hand{order:4;flex:1 0 100%;width:100%;justify-content:flex-start;max-height:42px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap}
+@media(max-width:420px){
+ #top{column-gap:5px;padding:4px 6px}
+ #top #av{flex-basis:30px;width:30px;height:30px}
+ #top #who{font-size:13px;gap:4px}
+ #top #score{gap:3px}
+ #top #score span{font-size:10px;gap:1px}
+ #top #score svg{width:15px;height:15px;flex-basis:15px}
+}
 </style></head><body><div id="app">
 <div id="top"><div class="av" id="av"></div><div id="who"></div><div id="hand"></div><div id="score"></div></div>
 <div id="wrap"><div id="menu"><button id="mbtn">☰ Menu</button><div id="mlist"><button id="view">🔭 Overview</button><button id="snd">🔊 Sound on</button><button id="vc">🗣️ Voices on</button><button id="mus">🎵 Music on</button><button id="spd">🐢 Speed: Relaxed</button><button id="hlp">❓ How to play</button><button id="sav">💾 Save game</button><button id="restart">🔄 Restart game</button><button id="mainmenu">🏠 Go back to the main menu</button></div></div></div>
