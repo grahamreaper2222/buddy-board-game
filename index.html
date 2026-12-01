@@ -152,6 +152,82 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 
 @media(min-width:650px){
  #ov.card-screen .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Stage 1+2 visual polish: consistent HUD, selection cards and responsive controls. */
+#top{min-height:48px;padding:6px 12px;gap:10px;background:linear-gradient(110deg,#203b63,#142541);box-shadow:0 3px 14px #0006}
+#top #av{width:38px;height:38px;filter:drop-shadow(0 2px 5px #0008)}
+#top #who{font-size:clamp(13px,2.4vw,16px);font-weight:650;letter-spacing:.1px}
+#top #hand{gap:6px;scrollbar-width:thin;scrollbar-color:#7896c7 transparent}
+#top .chip{border-radius:11px;padding:6px 9px;font-size:12px;white-space:nowrap}
+#bottom{padding:7px 12px 8px;gap:9px;background:linear-gradient(110deg,#203b63,#142541);box-shadow:0 -3px 14px #0006}
+#bottom #dice{width:48px;font-size:39px;filter:drop-shadow(0 2px 4px #0007)}
+#bottom #roll{min-width:94px;border-radius:13px;font-size:16px;letter-spacing:.5px}
+#bottom #msg{min-width:50px;font-size:12px;line-height:1.25}
+#bottom #bmbtn{border:1px solid #ffffff35;border-radius:11px;background:linear-gradient(145deg,#385b8d,#203858);padding:9px 11px}
+#bottom #score{order:5;display:flex;flex:0 0 100%;width:100%;max-width:100%;justify-content:space-evenly;align-items:center;gap:6px;padding:5px 2px 0;border-top:1px solid #ffffff24;box-sizing:border-box}
+#bottom #score span{flex:1 1 0;min-width:0;justify-content:center;gap:4px;padding:3px 5px;border-radius:10px;background:#ffffff0b;font-weight:750;font-variant-numeric:tabular-nums}
+#bottom #score svg{width:19px;height:19px;flex:0 0 19px;filter:drop-shadow(0 1px 2px #0007)}
+#ov h1{font-size:clamp(25px,4.5vh,40px);letter-spacing:.2px}
+#ov.setup-screen .setup-heading>div{color:#d6e5ff;font-weight:650}
+#ov.setup-screen .grid{gap:10px;max-width:900px}
+#ov.setup-screen .pick{min-height:100px;border-radius:17px;background:linear-gradient(150deg,#304e80,#172a4b 72%);border:2px solid #91acd055;box-shadow:inset 0 1px #ffffff22,0 6px 15px #0005}
+#ov.setup-screen .pick svg{width:clamp(48px,7vh,68px);height:clamp(48px,7vh,68px);filter:drop-shadow(0 3px 3px #0007)}
+#ov.setup-screen .pick.sel{border-color:#ffd45a;background:linear-gradient(150deg,#705c2b,#253c62);box-shadow:0 0 0 2px #ffc85744,0 0 18px #ffc85755}
+#ov.setup-screen .md{border:1px solid #ffffff25;border-radius:10px;background:linear-gradient(135deg,#355780,#203657);padding:8px 7px}
+#ov.setup-screen #st{min-height:48px;min-width:150px;letter-spacing:.7px}
+#ov.card-screen{background:radial-gradient(ellipse at 50% 0%,#284b79 0%,#101d36 72%);gap:clamp(7px,1.5vh,14px)}
+#ov.card-screen h1{font-size:clamp(27px,5vh,42px);margin-top:2px}
+#ov.card-screen>div:not(.cards-scroll){font-size:clamp(14px,2.2vh,18px);font-weight:650;color:#dbeaff}
+#ov.card-screen .cards{max-width:900px;gap:clamp(8px,1.6vh,14px)}
+#ov.card-screen .card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px solid #9fc7ff88;border-radius:17px;background:radial-gradient(circle at 50% 20%,#4774aa,#1b3155 72%);box-shadow:inset 0 1px 0 #ffffff35,0 7px 16px #0006;color:#fff;text-shadow:0 2px 4px #0008;transition:transform .16s,border-color .16s,filter .16s}
+#ov.card-screen .card:not(.rev)::before{content:'BUDDY CARD';position:absolute;top:7px;left:0;right:0;font-size:9px;letter-spacing:2px;color:#d7e8ffb8}
+#ov.card-screen .card:not(.rev){font-size:clamp(32px,6vh,48px)}
+#ov.card-screen .card:active{transform:scale(.98)}
+#ov.card-screen .card.rev{border:3px solid #ffe17b;background:linear-gradient(145deg,#fff0a9,#e4a83d);box-shadow:0 0 0 2px #ffdf7c55,0 0 22px #ffd45b88;color:#35240a;text-shadow:none}
+#ov.card-screen .card.dim{filter:saturate(.45);opacity:.66}
+#ov.card-screen .card small{max-width:100%;font-size:clamp(10px,1.7vh,13px);line-height:1.15;font-weight:800;padding:0 4px}
+#ov.card-screen #pk{border-top:1px solid #ffffff30;padding-top:6px}
+#ov.card-screen #pk p{margin:2px 0 8px;font-size:15px;color:#eaf3ff}
+#ov.card-screen #pk .big{min-height:46px;min-width:170px}
+.card-screen .cards-scroll{scrollbar-width:thin;scrollbar-color:#8ca9d5 transparent}
+button{ -webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default;filter:saturate(.5)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){
+ #top{padding:4px 7px;gap:6px}
+ #top #av{width:31px;height:31px;flex-basis:31px}
+ #top #hand{max-height:39px;gap:4px}
+ #top .chip{font-size:11px;padding:5px 7px}
+ #bottom{padding:5px 7px 6px;gap:6px}
+ #bottom #dice{width:37px;font-size:32px}
+ #bottom #roll{min-width:76px;padding:10px 9px;font-size:14px}
+ #bottom #msg{font-size:11px}
+ #bottom #bmbtn{font-size:12px;padding:8px}
+ #bottom #score{gap:3px;padding-top:4px}
+ #bottom #score span{font-size:10px;padding:2px 1px;gap:2px}
+ #bottom #score svg{width:16px;height:16px;flex-basis:16px}
+ #ov.setup-screen .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #ov.setup-screen .pick{min-height:80px;padding:5px 2px;font-size:12px}
+ #ov.setup-screen .pick svg{width:44px;height:44px}
+ #ov.setup-screen .setup-actions{flex-wrap:wrap}
+ #ov.setup-screen .setup-options{flex-wrap:wrap}
+}
+@media(max-width:390px){
+ #bottom #msg{max-width:74px}
+ #ov.card-screen .cards{gap:7px}
+ #ov.card-screen .card{min-height:58px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #top{padding:3px 8px;min-height:38px}
+ #top #av{width:28px;height:28px;flex-basis:28px}
+ #bottom{padding:4px 8px}
+ #bottom #score{padding-top:3px}
+ #bottom #score svg{width:15px;height:15px;flex-basis:15px}
+ #ov.card-screen{padding:5px 12px}
+ #ov.card-screen .card{min-height:50px}
+ #ov.card-screen #pk p{margin:0 0 3px}
+}
+
 </style></head><body><div id="app">
 <div id="top"><div class="av" id="av"></div><div id="who"></div><div id="hand"></div></div>
 <div id="wrap"><div id="menu"><button id="mbtn">☰ Menu</button><div id="mlist"><button id="view">🔭 Overview</button><button id="snd">🔊 Sound on</button><button id="vc">🗣️ Voices on</button><button id="mus">🎵 Music on</button><button id="spd">🐢 Speed: Relaxed</button><button id="hlp">❓ How to play</button><button id="sav">💾 Save game</button><button id="restart">🔄 Restart game</button><button id="mainmenu">🏠 Go back to the main menu</button></div></div></div>
@@ -206,7 +282,7 @@ let PATH=null;
 function XY(i){const row=Math.floor(i/11);let col=i%11;if(row%2)col=10-col;return[(col-5)*2+Math.sin(row*1.3)*.18,(5-row)*2+Math.sin(col*.9+row)*.12]}
 function rise(i){const row=Math.floor(i/11),step=i%11;return row*.26+step*.012}
 function tileTex(i){const t=B[i],fire=Math.floor(i/6)%2===0,k=document.createElement('canvas');k.width=k.height=128;const g=k.getContext('2d'),gr=g.createLinearGradient(0,0,128,128),cols=t==='s'?['#6a35c9','#24115e']:t==='g'?['#fff2a0','#ffc400','#b8860b']:t==='d'?['#4a0d0d','#120202']:t==='r'?['#ff4d6d','#8b0018']:ELC[Math.floor(i/6)%4];
-cols.forEach((c,j)=>gr.addColorStop(j/(cols.length-1),c));g.fillStyle=gr;g.fillRect(0,0,128,128);g.strokeStyle='#fff8';g.lineWidth=6;g.strokeRect(3,3,122,122);g.textAlign='center';g.fillStyle='#fff';
+cols.forEach((c,j)=>gr.addColorStop(j/(cols.length-1),c));g.fillStyle=gr;g.fillRect(0,0,128,128);g.strokeStyle='#fff9';g.lineWidth=7;g.strokeRect(3,3,122,122);g.strokeStyle='#ffffff55';g.lineWidth=2;g.strokeRect(11,11,106,106);g.fillStyle='#ffffff40';g.fillRect(14,13,100,5);for(const [rx,ry] of [[13,13],[115,13],[13,115],[115,115]]){g.beginPath();g.arc(rx,ry,3,0,Math.PI*2);g.fillStyle='#eaf6ff';g.fill();g.beginPath();g.arc(rx,ry,1.2,0,Math.PI*2);g.fillStyle='#53657c';g.fill()}g.textAlign='center';g.fillStyle='#fff';
 if(i===0){g.font='bold 30px sans-serif';g.fillText('START',64,74)}
 else if(i===FIN){g.font='60px sans-serif';g.fillText('🏁',64,70);g.font='bold 22px sans-serif';g.fillText('HOME',64,110)}
 else{if(t==='s'){g.strokeStyle='#ffd23f';g.lineWidth=5;g.beginPath();g.arc(64,56,34,0,7);g.stroke()}else if(t==='r'){g.font='bold 80px sans-serif';g.fillText('!',64,86)}else if(t==='g'){g.strokeStyle='#fff';g.lineWidth=5;g.beginPath();g.arc(64,56,34,0,7);g.stroke();g.beginPath();g.arc(64,56,18,0,7);g.stroke();g.fillStyle='#5a3a00';g.font='bold 22px sans-serif';g.fillText('+10',64,64)}else if(t==='d'){g.strokeStyle='#ff4d4d';g.lineWidth=4;for(let j=1;j<4;j++){g.beginPath();g.moveTo(20,j*22+8);g.lineTo(108,j*22+8);g.stroke()}g.font='bold 24px sans-serif';g.fillText('-10',64,64)}else{g.font='26px sans-serif';g.fillText(ELE[Math.floor(i/6)%4],28,32)}
@@ -445,7 +521,7 @@ const sun=new THREE.Mesh(new THREE.SphereGeometry(3.2,24,16),sunMat);sun.positio
 const halo=new THREE.Mesh(new THREE.TorusGeometry(4.4,.16,8,64),new THREE.MeshBasicMaterial({color:0xffd77a,transparent:true,opacity:.65}));halo.position.copy(sun.position);halo.rotation.x=.45;S.add(halo);
 for(let i=0;i<12;i++){const a=i*Math.PI*2/12+.12,r=29+(i%3)*2,h=9+(i*7%8);const x=Math.cos(a)*r,z=Math.sin(a)*r;const m=new THREE.Mesh(new THREE.ConeGeometry(6+(i%2),h,6),new THREE.MeshStandardMaterial({color:rock[i%rock.length],roughness:1}));m.position.set(x,h/2-1,z);m.rotation.y=a;S.add(m);const cap=new THREE.Mesh(new THREE.ConeGeometry(2.3+(i%2)*.6,h*.27,6),snow);cap.position.set(x,h*.82-1,z);cap.rotation.y=a;S.add(cap)}
 // Pine trees and crystal clusters frame the spiral without blocking its tiles.
-for(let i=0;i<26;i++){const a=i*Math.PI*2/26,r=18.5+(i%4)*.65,x=Math.cos(a)*r,z=Math.sin(a)*r;const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,1.4,7),new THREE.MeshStandardMaterial({color:0x76502d}));trunk.position.y=.7;tree.add(trunk);for(let j=0;j<3;j++){const cone=new THREE.Mesh(new THREE.ConeGeometry(1.05-j*.18,2.1,7),new THREE.MeshStandardMaterial({color:j===0?0x176a54:0x23835d,roughness:1}));cone.position.y=1.4+j*.72;tree.add(cone)}tree.position.set(x,0,z);tree.rotation.y=a;S.add(tree)}
+for(let i=0;i<26;i++){const a=i*Math.PI*2/26,r=18.5+(i%4)*.65,x=Math.cos(a)*r,z=Math.sin(a)*r;const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,1.4,7),new THREE.MeshStandardMaterial({color:0x76502d}));trunk.position.y=.7;tree.add(trunk);for(let j=0;j<3;j++){const canopy=new THREE.Mesh(new THREE.IcosahedronGeometry(1.02-j*.13,1),new THREE.MeshStandardMaterial({color:[0x176a54,0x23835d,0x32966b][j],roughness:.92}));canopy.position.set((j-1)*.12,1.45+j*.52,0);canopy.scale.set(1.08-j*.13,.78+j*.04,.98-j*.1);tree.add(canopy)}const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),new THREE.MeshStandardMaterial({color:0x48a978,roughness:.9}));crown.position.set(.12,3.02,.02);tree.add(crown);tree.position.set(x,0,z);tree.rotation.y=a;S.add(tree)}
 for(let i=0;i<9;i++){const a=i*Math.PI*2/9+.3,r=17.2,x=Math.cos(a)*r,z=Math.sin(a)*r;const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.8+(i%3)*.25,0),new THREE.MeshStandardMaterial({color:[0x55dcff,0x9d78ff,0x55f0c0][i%3],emissive:[0x145d80,0x402070,0x145d50][i%3],emissiveIntensity:.8,metalness:.45,roughness:.2}));crystal.position.set(x,1.1,z);crystal.scale.y=2.4;S.add(crystal)}
 for(let i=0;i<8;i++){const cloud=new THREE.Group();for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(1.7+(j%2)*.35,12,8),new THREE.MeshStandardMaterial({color:0xf5fbff,roughness:1,transparent:true,opacity:.78}));puff.position.set((j-2)*1.3,Math.sin(j*1.7)*.35,Math.cos(j*2)*.35);cloud.add(puff)}const a=i*Math.PI/4;cloud.position.set(Math.cos(a)*37,16+(i%3)*3,Math.sin(a)*37);cloud.scale.setScalar(1.1+(i%2)*.25);S.add(cloud)}
 }
