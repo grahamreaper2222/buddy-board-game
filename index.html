@@ -97,6 +97,13 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 
  #bottom #msg{font-size:11px!important;min-height:23px!important}
  #bottom #bmbtn{font-size:12px;padding:6px 7px}
 }
+
+/* Keep the square counter on the same line as the current player's turn. */
+#top{align-items:center}
+#top #who{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;min-width:max-content!important}
+#top #who>span,#top #who>small{display:inline-block!important;flex:0 0 auto!important;width:auto!important;white-space:nowrap!important;line-height:1.2}
+#top #who>small{font-size:clamp(12px,2.8vw,16px)!important;margin:0!important}
+@media(max-width:600px){#top #who{gap:7px!important}#top #who>small{font-size:12px!important}}
 </style></head><body><div id="app">
 <div id="top"><div class="av" id="av"></div><div id="who"></div><div id="hand"></div><div id="score"></div></div>
 <div id="wrap"><div id="menu"><button id="mbtn">☰ Menu</button><div id="mlist"><button id="view">🔭 Overview</button><button id="snd">🔊 Sound on</button><button id="vc">🗣️ Voices on</button><button id="mus">🎵 Music on</button><button id="spd">🐢 Speed: Relaxed</button><button id="hlp">❓ How to play</button><button id="sav">💾 Save game</button><button id="restart">🔄 Restart game</button><button id="mainmenu">🏠 Go back to the main menu</button></div></div></div>
