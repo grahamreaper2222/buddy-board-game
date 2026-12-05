@@ -481,7 +481,7 @@ function restartMatch(){if(!P||!P.length)return;sel=P.map(q=>q.id);mode=CATS.map
 function returnToSetup(){if(P&&P.length){sel=[];mode=CATS.map((c,i)=>{const q=P.find(x=>x.id===i);return q?Number(!!q.cpu):mode[i]})}session++;busy=false;fightView=null;musOn=false;$('mus').textContent='🔇 Music off';if(window.speechSynthesis)speechSynthesis.cancel();$('mlist').classList.remove('open');setup()}
 $('mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='restart'){e.preventDefault();e.stopPropagation();menuConfirm('Restart this game?','Your current progress will be lost. The same characters and player controls will be used for a fresh game.',restartMatch)}else if(b.id==='mainmenu'){e.preventDefault();e.stopPropagation();menuConfirm('Return to the main menu?','You will return to the character selection screen.',returnToSetup)}else{$('mlist').classList.remove('open')}});
 $('spd').onclick=()=>{spi=(spi+1)%3;SL=SPV[spi];$('spd').textContent='🐢 Speed: '+SPN[spi]};$('hlp').onclick=showHelp;$('sav').onclick=()=>{if(busy){say('Wait for the move to finish, then save.');return}save()};$('mus').onclick=()=>{musOn=!musOn;$('mus').textContent=musOn?'🎵 Music on':'🔇 Music off'};
-function party(p){PARTY=p;dist=7;CONF=[];for(let i=0;i<150;i++){const m=new THREE.Mesh(CG,new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(Math.random(),1,.6),side:THREE.DoubleSide}));m.position.set(p.g.position.x+(Math.random()-.5)*10,3+Math.random()*8,p.g.position.z+(Math.random()-.5)*10);m.userData.v=.03+Math.random()*.05;S.add(m);CONF.push(m)}setTimeout(()=>{$('ov').style.background='rgba(5,8,20,.6)'},0)}
+function party(p){PARTY=p;dist=7;CONF=[];const u=p.g.userData;u.winStyle=Math.floor(Math.random()*4);u.winStart=performance.now();u.winUntil=u.winStart+4600;u.winBaseY=p.g.rotation.y;u.reaction=0;for(let i=0;i<190;i++){const m=new THREE.Mesh(CG,new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(Math.random(),.9,.62),side:THREE.DoubleSide}));m.position.set(p.g.position.x+(Math.random()-.5)*11,3+Math.random()*9,p.g.position.z+(Math.random()-.5)*11);m.userData.v=.035+Math.random()*.075;S.add(m);CONF.push(m)}setTimeout(()=>{$('ov').style.background='rgba(5,8,20,.6)'},0)}
 const mt=(f,d,ty,v,t,f2)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d)};
 const mn=(d,v,hp,t)=>{const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(MG);s.start(t)};
 const RT=[110,87.31,130.81,98],CH=[[440,523.25,659.25],[349.23,440,523.25],[523.25,659.25,784],[392,493.88,587.33]],AP=[0,1,2,1,0,1,2,1,0,1,2,1,2,1,0,2];
@@ -529,6 +529,36 @@ const treeSpots=[[-22,-20],[-15,-22],[-7,-23],[2,-22],[12,-22],[22,-19],[23,-10]
 for(let i=0;i<treeSpots.length;i++){const [x,z]=treeSpots[i],tree=new THREE.Group(),scale=.82+(i%4)*.13;const bark=new THREE.MeshStandardMaterial({color:i%3===0?0x80502b:0x986337,roughness:.94}),leaf=[0x18734c,0x238653,0x329b5d,0x146545][i%4],leafMat=new THREE.MeshStandardMaterial({color:leaf,roughness:.88}),lightMat=new THREE.MeshStandardMaterial({color:[0x3cae69,0x4ab873,0x2d965b][i%3],roughness:.9});const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.42,2.65,9),bark);trunk.position.y=1.3;tree.add(trunk);for(let b=0;b<3;b++){const limb=new THREE.Mesh(new THREE.CylinderGeometry(.09,.16,1.35,7),bark);limb.position.set((b-1)*.48,2.05,.04);limb.rotation.z=(b-1)*-.48;tree.add(limb)}const crown=new THREE.Group();for(let j=0;j<7;j++){const a=j*Math.PI*2/7,rad=j===0?0:1.05,r=.92+(j%3)*.12;const clump=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),j%3===0?lightMat:leafMat);clump.position.set(Math.cos(a)*rad,2.9+(j%3)*.2,Math.sin(a)*rad);clump.scale.set(1.08,.88,.98);crown.add(clump)}const top=new THREE.Mesh(new THREE.IcosahedronGeometry(.85,1),lightMat);top.position.set(.12,3.55,.04);top.scale.set(1.05,.9,1);crown.add(top);tree.add(crown);const roots=new THREE.Mesh(new THREE.CylinderGeometry(.52,.22,.32,9),bark);roots.position.y=.16;tree.add(roots);tree.position.set(x,0,z);tree.scale.setScalar(scale);tree.rotation.y=(i*1.7)%6.28;S.add(tree)}
 for(let i=0;i<9;i++){const a=i*Math.PI*2/9+.3,r=17.2,x=Math.cos(a)*r,z=Math.sin(a)*r;const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.8+(i%3)*.25,0),new THREE.MeshStandardMaterial({color:[0x55dcff,0x9d78ff,0x55f0c0][i%3],emissive:[0x145d80,0x402070,0x145d50][i%3],emissiveIntensity:.8,metalness:.45,roughness:.2}));crystal.position.set(x,1.1,z);crystal.scale.y=2.4;S.add(crystal)}
 for(let i=0;i<8;i++){const cloud=new THREE.Group();for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(1.7+(j%2)*.35,12,8),new THREE.MeshStandardMaterial({color:0xf5fbff,roughness:1,transparent:true,opacity:.78}));puff.position.set((j-2)*1.3,Math.sin(j*1.7)*.35,Math.cos(j*2)*.35);cloud.add(puff)}const a=i*Math.PI/4;cloud.position.set(Math.cos(a)*37,16+(i%3)*3,Math.sin(a)*37);cloud.scale.setScalar(1.1+(i%2)*.25);S.add(cloud)}
+
+// Premium arena trim: a layered stone-and-brass frame gives the board a deliberate
+// destination-like silhouette without covering any playable squares.
+const frameMat=new THREE.MeshStandardMaterial({color:0x243b56,metalness:.72,roughness:.34});
+const edgeMat=new THREE.MeshStandardMaterial({color:0xb7c8d8,metalness:.88,roughness:.24});
+const insetMat=new THREE.MeshStandardMaterial({color:0x42617b,metalness:.5,roughness:.42});
+const beam=(x,y,z,sx,sy,sz,ma)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),ma);q.position.set(x,y,z);S.add(q);return q};
+beam(0,.03,-13,27,.55,.72,frameMat);beam(0,.03,13,27,.55,.72,frameMat);
+beam(-13,.03,0,.72,.55,27,frameMat);beam(13,.03,0,.72,.55,27,frameMat);
+beam(0,.34,-13,26.6,.075,.78,edgeMat);beam(0,.34,13,26.6,.075,.78,edgeMat);
+beam(-13,.34,0,.78,.075,26.6,edgeMat);beam(13,.34,0,.78,.075,26.6,edgeMat);
+for(let side=0;side<4;side++)for(let j=-4;j<=4;j++){
+ const x=side<2?j*2.55:(side===2?-13:13),z=side<2?(side===0?-13:13):j*2.55;
+ const slab=beam(x,.31,z,side<2?1.8:.16,.09,side<2?.16:1.8,insetMat);
+ slab.rotation.y=side%2?.0:0;
+}
+for(const [x,z] of [[-14.2,-14.2],[14.2,-14.2],[-14.2,14.2],[14.2,14.2]]){
+ const pl=new THREE.Mesh(new THREE.CylinderGeometry(.82,1.02,.65,8),frameMat);pl.position.set(x,.28,z);S.add(pl);
+ const post=new THREE.Mesh(new THREE.CylinderGeometry(.19,.27,2.1,8),edgeMat);post.position.set(x,1.62,z);S.add(post);
+ const cap=new THREE.Mesh(new THREE.OctahedronGeometry(.52,1),new THREE.MeshStandardMaterial({color:0xffd477,emissive:0xffa52a,emissiveIntensity:.9,metalness:.35,roughness:.22}));cap.position.set(x,2.9,z);S.add(cap);
+ const glow=new THREE.PointLight(0xffc56e,.55,8);glow.position.set(x,3.05,z);S.add(glow);
+}
+// Low rock gardens and glowing flowers fill the gaps between the trees.
+for(let i=0;i<34;i++){
+ const a=i*Math.PI*2/34+.16,r=18.7+(i%3)*1.1,x=Math.cos(a)*r,z=Math.sin(a)*r;
+ const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.55+(i%4)*.13,0),new THREE.MeshStandardMaterial({color:[0x64798b,0x778b99,0x526a7d][i%3],roughness:.94}));
+ rock.position.set(x,.28,z);rock.scale.set(1.35,.72,1);rock.rotation.set(i*.31,i*.73,i*.17);S.add(rock);
+ if(i%2===0){const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.48,5),new THREE.MeshStandardMaterial({color:0x3d8b57}));stem.position.set(x+.25,.45,z+.18);stem.rotation.z=.18;S.add(stem);const bloom=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),new THREE.MeshStandardMaterial({color:[0xff7fa8,0xffd36a,0x9f8aff][i%3],emissive:[0x6b193b,0x65400b,0x321b70][i%3],emissiveIntensity:.35}));bloom.position.set(x+.3,.7,z+.18);S.add(bloom)}
+}
+
 }
 function build(){
 if(S){S.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}})}
@@ -547,7 +577,11 @@ const T=[],bg=new THREE.BoxGeometry(1.8,.3,1.8),fg=new THREE.BoxGeometry(1.95,.2
 for(let i=0;i<=FIN;i++){const[x,z]=XY(i),h=rise(i),sd=new THREE.MeshStandardMaterial({color:B[i]==='r'?0x6b0012:B[i]==='s'?0x24115e:B[i]==='g'?0xb8860b:B[i]==='d'?0x2a0505:ELS[Math.floor(i/6)%4],metalness:.85,roughness:.3}),tp=new THREE.MeshStandardMaterial({map:tileTex(i),roughness:.3,metalness:.7}),m=new THREE.Mesh(bg,[sd,sd,tp,sd,sd,sd]);m.position.set(x,.15+h,z);S.add(m);T.push([x,z]);const fm=new THREE.Mesh(fg,STEEL);fm.position.set(x,.1+h,z);S.add(fm);const plinth=new THREE.Mesh(new THREE.BoxGeometry(1.48,Math.max(.08,h),1.48),new THREE.MeshStandardMaterial({color:0x493a2b,roughness:.92}));plinth.position.set(x,Math.max(.04,h/2),z);S.add(plinth);if(i>0&&i<FIN)decor(x,z,Math.floor(i/6)%4,h);if(B[i]==='g'||B[i]==='d')sparkle(x,z,B[i]==='g'?0xffd23f:0xff2d2d,h);if(B[i]==='s'){const st=starMesh();st.position.set(x,.95+h,z);st.userData.baseY=.95+h;S.add(st);stars.push(st)}}
 const N=450,fh=new THREE.InstancedMesh(new THREE.SphereGeometry(.14,6,6),new THREE.MeshStandardMaterial(),N),fs=new THREE.InstancedMesh(new THREE.CylinderGeometry(.02,.02,.5,4),new THREE.MeshStandardMaterial({color:0x2f8a2e}),N),o=new THREE.Object3D(),pal=['#ff5fa2','#ffd23f','#ffffff','#b05cff','#ff7a1a','#5fd0ff'];
 for(let n=0;n<N;){const x=(Math.random()-.5)*70,z=(Math.random()-.5)*70;if(T.some(t=>Math.hypot(t[0]-x,t[1]-z)<1.6))continue;const h=.3+Math.random()*.3;o.position.set(x,h/2,z);o.scale.set(1,h/.5,1);o.updateMatrix();fs.setMatrixAt(n,o.matrix);o.position.set(x,h+.05,z);o.scale.setScalar(.8+Math.random()*.6);o.updateMatrix();fh.setMatrixAt(n,o.matrix);fh.setColorAt(n,new THREE.Color(pal[n%6]));n++}
-S.add(fh,fs);DIE=dieMesh();S.add(DIE);P.forEach(p=>{p.g=p.n==='Twilight'?twiMesh(p.c):p.n==='Buddy'?buddyMesh(p.c):p.n==='Bandy'?bandyMesh(p.c):p.n==='Wicket'?wicketMesh(p.c):friendMesh(p);p.g.userData.sizeScale=p.n==='Buddy'?.82:p.n==='Bandy'?1.05:p.n==='Twilight'?.9:1;S.add(p.g);place(p,true)});ctgt.copy(p0());}
+S.add(fh,fs);DIE=dieMesh();S.add(DIE);P.forEach(p=>{p.g=p.n==='Twilight'?twiMesh(p.c):p.n==='Buddy'?buddyMesh(p.c):p.n==='Bandy'?bandyMesh(p.c):p.n==='Wicket'?wicketMesh(p.c):friendMesh(p);p.g.userData.sizeScale=p.n==='Buddy'?.82:p.n==='Bandy'?1.05:p.n==='Twilight'?.9:1;
+const lidMat=new THREE.MeshStandardMaterial({color:p.n==='Sophie'?0xf1e7d4:p.n==='Zoey'?0xf3f4f5:p.c,roughness:.9});
+p.g.userData.blinkLids=[-1,1].map(k=>{const lid=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),lidMat);lid.position.set(k*.17,1.22,.475);lid.scale.set(.115,.012,.028);p.g.add(lid);return lid});
+p.g.userData.nextBlink=performance.now()+1800+Math.random()*3200;p.g.userData.blinkUntil=0;p.g.userData.reaction=0;p.g.userData.nextIdle=performance.now()+2200+Math.random()*3600;
+S.add(p.g);place(p,true)});ctgt.copy(p0());}
 const p0=()=>{const[x,z]=XY(0);return new THREE.Vector3(x,rise(0),z)};
 function place(p,snap){const[x,z]=XY(p.pos),o=OFF[Math.max(0,P.indexOf(p))%4],u=p.g.userData;u.tgt.set(x+o[0]*.045,rise(p.pos),z+o[1]*.045);if(snap){u.cur.copy(u.tgt);p.g.position.set(u.cur.x+(u.zap?(Math.random()-.5)*.25:0),.3+u.cur.y,u.cur.z)}}
 function focus(){}
@@ -557,7 +591,15 @@ function beginFightView(a,b){const old={yaw,pitch,dist,over};over=false;fightVie
 async function endFightView(old){await sleep(250);fightView=null;yaw=old.yaw;pitch=old.pitch;dist=old.dist;over=old.over;camShake=0}
 function loop(){requestAnimationFrame(loop);if(!S||!P||!P[cur]||!P[cur].g)return;const t=performance.now()/1000;stars.forEach((s,i)=>{s.rotation.y=t*1.5;s.position.y=(s.userData.baseY||.95)+Math.sin(t*2+i)*.1});anim.forEach(a=>{const m=a.m,p=a.ph;if(a.e===4){const k=(t*.7+p)%1,an=t*2+p*3;m.position.set(a.cx+Math.cos(an)*.55,(a.cy||0)+.35+k*1.3,a.cz+Math.sin(an)*.55);m.scale.setScalar(Math.sin(k*Math.PI)*1.4+.05);m.rotation.y=t*4}else if(a.e===0){const s=.8+.6*Math.abs(Math.sin(t*9+p)),w=.9+.2*Math.sin(t*7+p);m.scale.set(w,s,w);m.position.y=(a.cy||0)+.3+.22*s;m.material.color.setHex(Math.sin(t*11+p)>0?0xff7a1a:0xffd23f)}else if(a.e===1){m.position.y=(a.cy||0)+.4+.12*Math.sin(t*3+p);m.scale.setScalar(1+.2*Math.sin(t*4+p))}else if(a.e===2){m.rotation.x=t+p;m.rotation.y=t*.8;m.position.y=(a.cy||0)+.4+.06*Math.sin(t*2+p)}else{const an=t*2.5+p;m.position.set(a.cx+Math.cos(an)*.18,(a.cy||0)+.4+.15*(.5+.5*Math.sin(t*2+p)),a.cz+Math.sin(an)*.18)}});
 
-P.forEach((p,i)=>{const u=p.g.userData,d=u.tgt.clone().sub(u.cur),l=d.length();let gk=0;if(u.gr){const k=Math.min(1,(performance.now()-u.gr)/(1400*SL));p.g.rotation.y=u.gy+k*k*(3-2*k)*Math.PI*2;gk=Math.sin(k*Math.PI)*.4;if(k>=1)endGreet(p)}else if(l>.05)p.g.rotation.y=Math.atan2(d.x,d.z);else if(i===cur&&!busy){let da=Math.atan2(CAM.position.x-p.g.position.x,CAM.position.z-p.g.position.z)-p.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));p.g.rotation.y+=da*.15}let sf=1;if(u.sink){const k=Math.min(1,(performance.now()-u.sink)/(600*SL));gk-=k*1.3;sf=1-k}else if(u.pop){const k=Math.min(1,(performance.now()-u.pop)/(500*SL));sf=k;if(k>=1)u.pop=0}u.cur.add(d.multiplyScalar(Math.min(.5,.22/SL)));p.g.position.set(u.cur.x,.3+u.cur.y+(u.airY||0)+gk+Math.min(.5,l*.9)+(l>.03?0:Math.sin(t*3.6+i*1.7)*.055),u.cur.z);if(l<=.05&&!u.gr&&!u.sink) p.g.rotation.z=Math.sin(t*1.8+i*1.3)*.025;else p.g.rotation.z*=.82;u.ring.rotation.z=t*2;p.g.scale.setScalar((u.sizeScale||1)*(i===cur?1.06:.96)*Math.max(.01,sf));if(u.fire)u.fire.children.forEach((c,j)=>{const s=.8+.6*Math.abs(Math.sin(t*9+j));c.scale.set(1,s,1);c.material.color.setHex(Math.sin(t*11+j)>0?0xff7a1a:0xffd23f)});p.g.rotation.x=u.fire?.18:0});
+P.forEach((p,i)=>{const u=p.g.userData,d=u.tgt.clone().sub(u.cur),l=d.length();let gk=0;if(u.gr){const k=Math.min(1,(performance.now()-u.gr)/(1400*SL));p.g.rotation.y=u.gy+k*k*(3-2*k)*Math.PI*2;gk=Math.sin(k*Math.PI)*.4;if(k>=1)endGreet(p)}else if(l>.05)p.g.rotation.y=Math.atan2(d.x,d.z);else if(i===cur&&!busy){let da=Math.atan2(CAM.position.x-p.g.position.x,CAM.position.z-p.g.position.z)-p.g.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));p.g.rotation.y+=da*.15}let sf=1;if(u.sink){const k=Math.min(1,(performance.now()-u.sink)/(600*SL));gk-=k*1.3;sf=1-k}else if(u.pop){const k=Math.min(1,(performance.now()-u.pop)/(500*SL));sf=k;if(k>=1)u.pop=0}u.cur.add(d.multiplyScalar(Math.min(.5,.22/SL)));p.g.position.set(u.cur.x,.3+u.cur.y+(u.airY||0)+gk+Math.min(.5,l*.9)+(l>.03?0:Math.sin(t*3.6+i*1.7)*.055),u.cur.z);
+if(l<=.05&&!u.gr&&!u.sink){p.g.rotation.z=Math.sin(t*1.8+i*1.3)*.025;const now=performance.now();if(now>u.nextBlink&&!u.blinkUntil){u.blinkUntil=now+145;u.nextBlink=now+2600+Math.random()*3400}const blink=now<u.blinkUntil?1:0;(u.blinkLids||[]).forEach(q=>q.scale.y=.012+blink*.105);
+if(now>u.nextIdle&&!u.reaction&&!busy&&i!==cur){u.idleUntil=now+430;u.nextIdle=now+3500+Math.random()*5200;u.idleSide=Math.random()<.5?-1:1}
+if(u.idleUntil>now){p.g.rotation.z+=u.idleSide*.12*Math.sin((1-(u.idleUntil-now)/430)*Math.PI)}
+if(u.reaction>now){const rk=Math.min(1,(u.reaction-now)/560);gk+=Math.sin((1-rk)*Math.PI)*.42;p.g.rotation.z+=.12*Math.sin((1-rk)*Math.PI)}
+}else p.g.rotation.z*=.82;
+u.ring.rotation.z=t*2;
+const winNow=u.winUntil>performance.now();if(winNow){const wk=(performance.now()-u.winStart)/1000;p.g.rotation.y=u.winBaseY+wk*(u.winStyle===1?5.8:u.winStyle===2?2.8:1.4);gk+=Math.abs(Math.sin(wk*(u.winStyle===2?10:7)))*(.42+(u.winStyle===3?.28:0));p.g.rotation.z+=Math.sin(wk*9)*.12}
+p.g.scale.setScalar((u.sizeScale||1)*(i===cur?1.06:.96)*Math.max(.01,sf));if(u.fire)u.fire.children.forEach((c,j)=>{const s=.8+.6*Math.abs(Math.sin(t*9+j));c.scale.set(1,s,1);c.material.color.setHex(Math.sin(t*11+j)>0?0xff7a1a:0xffd23f)});p.g.rotation.x=u.fire?.18:0});
 if(die&&DIE){const k=(performance.now()-die.t0)/1000;if(k>2.4*SL){DIE.visible=false;die=null}else{const b=P[cur].g.position;DIE.position.set(b.x,b.y+2.4+(k<.63*SL?Math.abs(Math.sin(k*9))*.5:0),b.z);if(k<.63*SL){DIE.rotation.x+=.35;DIE.rotation.y+=.3}else DIE.quaternion.slerp(die.q,.2)}}
 if(PARTY){CONF.forEach(m=>{m.position.y-=m.userData.v;m.rotation.x+=.1;m.rotation.z+=.07;if(m.position.y<0)m.position.y=10});PARTY.g.rotation.y+=.12;PARTY.g.position.y=.3+Math.abs(Math.sin(t*5))*.7}
 const target=fightView|| (over?new THREE.Vector3():P[cur].g.position);ctgt.lerp(target,.13);const sh=camShake?((Math.random()-.5)*camShake):0;camShake*=.82;if(camShake<.015)camShake=0;CAM.position.set(ctgt.x+Math.sin(yaw)*Math.cos(pitch)*dist+sh,ctgt.y+Math.sin(pitch)*dist+sh,ctgt.z+Math.cos(yaw)*Math.cos(pitch)*dist-sh);CAM.lookAt(ctgt);R.render(S,CAM)}
@@ -580,45 +622,33 @@ u.zap=false;f.style.opacity=0;bs.forEach(s=>{p.g.remove(s);disposeBattleObject(s
 function disposeBattleObject(root){if(!root)return;root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.map)m.map.dispose();if(m.alphaMap)m.alphaMap.dispose();if(m.dispose)m.dispose()})}})}
 async function punch(w,l,landingPos){
 const oldCam=beginFightView(w,l),u=w.g.userData,lu=l.g.userData,old=u.tgt.clone(),oldWY=w.g.rotation.y,oldLY=l.g.rotation.y,f=$('flash');
-// Separate the fighters so the camera can clearly show the attacker connecting.
 const mid=w.g.position.clone().add(l.g.position).multiplyScalar(.5);
-let dir=new THREE.Vector3().subVectors(l.g.position,w.g.position);dir.y=0;
-if(dir.length()<.05)dir.set(1,0,0);dir.normalize();
-const side=.72;
-u.tgt.set(mid.x-dir.x*side,mid.y-.3,mid.z-dir.z*side);
-lu.tgt.set(mid.x+dir.x*side,mid.y-.3,mid.z+dir.z*side);
-w.g.rotation.y=Math.atan2(dir.x,dir.z);l.g.rotation.y=Math.atan2(-dir.x,-dir.z);
-setSideOnFightCamera(w,l,1.32);dist=5.05;
-say(`👊 ${w.n} squares up for a proper punch!`);await sleep(520);
-// Face each other after the repositioning animation has finished.
-w.g.rotation.y=Math.atan2(dir.x,dir.z);l.g.rotation.y=Math.atan2(-dir.x,-dir.z);
-// Build a temporary, clearly visible boxing arm on the attacker. It is animated
-// from a tucked position to full extension, rather than relying on a camera effect.
-const arm=new THREE.Group(),skin=new THREE.MeshStandardMaterial({color:w.c||0xf0932b,roughness:.42,metalness:.12});
-const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.58,12),skin);sleeve.rotation.x=Math.PI/2;sleeve.position.z=.27;arm.add(sleeve);
-const fist=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),skin);fist.position.set(0,0,.59);arm.add(fist);
-for(let j=-1;j<=1;j++){const knuckle=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),new THREE.MeshStandardMaterial({color:0xffdfc4,roughness:.6}));knuckle.position.set(j*.085,.105,.68);arm.add(knuckle)}
-arm.position.set(.34,1.02,.12);w.g.add(arm);
-// Pull the fist back, then drive it forward in a visible straight punch.
-arm.position.z=-.08;arm.rotation.x=-.12;w.g.rotation.z=.12;await sleep(420);SFX.fight();
-for(let i=0;i<=8;i++){const k=i/8;arm.position.z=-.08+k*.78;arm.rotation.x=-.12-k*.08;await sleep(28)}
-SFX.punch();camShake=.38;
-// A small physical shock ring sits at the point of contact; no sticker obscures the fist.
-const contact=l.g.position.clone().add(new THREE.Vector3(0,1.18,0));
-const impact=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,8,28),new THREE.MeshBasicMaterial({color:0xffdf55,transparent:true,opacity:.95}));
-impact.rotation.x=Math.PI/2;impact.position.copy(contact);S.add(impact);
-const sparks=[];for(let i=0;i<8;i++){const q=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),new THREE.MeshBasicMaterial({color:i%2?0xffffff:0xffb52e}));q.position.copy(contact);S.add(q);sparks.push(q)}
-lu.zap=true;f.style.opacity=.28;await sleep(70);f.style.opacity=0;
-for(let i=0;i<8;i++){const a=i*Math.PI/4,s=sparks[i];s.position.x=contact.x+Math.cos(a)*(.18+i*.045);s.position.y=contact.y+Math.sin(a)*(.18+i*.045);s.position.z=contact.z+Math.cos(a*2)*.16;impact.scale.setScalar(1+i*.13);impact.material.opacity=.95-i*.1;camShake*=.88;await sleep(24)}
-// The victim recoils, then is launched in a visible arc to the exact square
-// represented by the knock-back die. place() uses each square's incline height.
-lu.tgt.add(new THREE.Vector3(dir.x*.34,0,dir.z*.34));l.g.rotation.z=-.32;await sleep(260);
-arm.position.z=-.08;arm.rotation.x=0;w.g.rotation.z=0;await sleep(160);
-const landing=Math.max(0,Number.isFinite(landingPos)?landingPos:l.pos-1);l.pos=landing;place(l);
-lu.airY=0;dist=8.6;
-for(let i=0;i<=30;i++){const k=i/30;lu.cur.lerp(lu.tgt,.34);lu.airY=Math.sin(k*Math.PI)*2.35;const midFly=w.g.position.clone().add(l.g.position).multiplyScalar(.5);fightView.set(midFly.x,midFly.y+1.5,midFly.z);await sleep(28)}
-lu.cur.copy(lu.tgt);lu.airY=0;lu.zap=false;u.tgt.copy(old);w.g.rotation.y=oldWY;l.g.rotation.y=oldLY;l.g.rotation.z=0;
-w.g.remove(arm);S.remove(impact);sparks.forEach(q=>S.remove(q));disposeBattleObject(arm);disposeBattleObject(impact);sparks.forEach(disposeBattleObject);await endFightView(oldCam)
+let dir=new THREE.Vector3().subVectors(l.g.position,w.g.position);dir.y=0;if(dir.length()<.05)dir.set(1,0,0);dir.normalize();
+const side=.72;u.tgt.set(mid.x-dir.x*side,mid.y-.3,mid.z-dir.z*side);lu.tgt.set(mid.x+dir.x*side,mid.y-.3,mid.z+dir.z*side);
+w.g.rotation.y=Math.atan2(dir.x,dir.z);l.g.rotation.y=Math.atan2(-dir.x,-dir.z);setSideOnFightCamera(w,l,1.35);dist=4.8;
+say(`👊 ${w.n} winds up a huge punch!`);await sleep(520);
+const arm=new THREE.Group(),skin=new THREE.MeshStandardMaterial({color:w.c||0xf0932b,roughness:.38,metalness:.12});
+const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.17,.2,.72,14),skin);sleeve.rotation.x=Math.PI/2;sleeve.position.z=.31;arm.add(sleeve);
+const cuff=new THREE.Mesh(new THREE.TorusGeometry(.17,.045,8,18),new THREE.MeshStandardMaterial({color:0xffd16a,metalness:.65,roughness:.28}));cuff.position.z=.08;arm.add(cuff);
+const fist=new THREE.Mesh(new THREE.SphereGeometry(.245,20,16),skin);fist.position.set(0,0,.72);fist.scale.set(1.12,.9,1.18);arm.add(fist);
+for(let j=-1;j<=1;j++){const knuckle=new THREE.Mesh(new THREE.SphereGeometry(.072,12,10),new THREE.MeshStandardMaterial({color:0xffe2c5,roughness:.55}));knuckle.position.set(j*.105,.13,.91);arm.add(knuckle)}
+arm.position.set(.34,1.03,.12);w.g.add(arm);arm.position.z=-.23;arm.rotation.x=-.2;w.g.rotation.z=.2;await sleep(420);SFX.fight();
+// Brief anticipation pause, then a fast two-stage lunge.
+for(let i=0;i<=10;i++){const k=i/10;arm.position.z=-.23+k*1.02;arm.rotation.x=-.2-k*.13;w.g.rotation.z=.2-k*.34;await sleep(i<5?23:17)}
+SFX.punch();camShake=.62;lu.zap=true;lu.reaction=performance.now()+850;
+const contact=l.g.position.clone().add(new THREE.Vector3(0,1.22,0));
+const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.075,10,36),new THREE.MeshBasicMaterial({color:0xffdf68,transparent:true,opacity:1}));ring.position.copy(contact);ring.rotation.x=Math.PI/2;S.add(ring);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(.18,.035,8,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95}));ring2.position.copy(contact);ring2.rotation.x=Math.PI/2;S.add(ring2);
+const sparks=[];for(let i=0;i<18;i++){const q=new THREE.Mesh(new THREE.SphereGeometry(.045+Math.random()*.035,8,6),new THREE.MeshBasicMaterial({color:i%3?0xffbd45:0xffffff}));q.position.copy(contact);S.add(q);sparks.push(q)}
+f.style.opacity=.48;await sleep(65);f.style.opacity=0;
+for(let i=0;i<12;i++){const k=i/11;ring.scale.setScalar(1+k*2.6);ring.material.opacity=1-k;ring2.scale.setScalar(1+k*3.5);ring2.material.opacity=1-k;for(let j=0;j<sparks.length;j++){const a=j*Math.PI*2/sparks.length,dist=.2+k*(.85+(j%4)*.12);sparks[j].position.set(contact.x+Math.cos(a)*dist,contact.y+Math.sin(a)*dist,contact.z+Math.sin(a*2)*.22)}camShake*=.94;await sleep(22)}
+// The struck character snaps backwards before the longer knockback flight.
+l.g.rotation.z=-.52;l.g.rotation.x=.18;lu.airY=.18;arm.position.z=.2;w.g.rotation.z=-.08;await sleep(180);
+arm.position.z=-.23;arm.rotation.x=0;w.g.rotation.z=0;
+const landing=Math.max(0,Number.isFinite(landingPos)?landingPos:l.pos-1);l.pos=landing;place(l);lu.airY=0;dist=8.2;
+for(let i=0;i<=34;i++){const k=i/34;lu.cur.lerp(lu.tgt,.31);lu.airY=Math.sin(k*Math.PI)*2.65;const midFly=w.g.position.clone().add(l.g.position).multiplyScalar(.5);fightView.set(midFly.x,midFly.y+1.65,midFly.z);await sleep(25)}
+lu.cur.copy(lu.tgt);lu.airY=0;lu.zap=false;u.tgt.copy(old);w.g.rotation.y=oldWY;l.g.rotation.y=oldLY;l.g.rotation.z=0;l.g.rotation.x=0;
+w.g.remove(arm);S.remove(ring,ring2);sparks.forEach(q=>S.remove(q));disposeBattleObject(arm);disposeBattleObject(ring);disposeBattleObject(ring2);sparks.forEach(disposeBattleObject);await endFightView(oldCam)
 }
 async function slash(w,l){const oldCam=beginFightView(w,l),u=w.g.userData,old=u.tgt.clone(),f=$('flash'),sg=new THREE.Group(),M=o=>new THREE.MeshStandardMaterial(o);setSideOnFightCamera(w,l,1.32);
 const bl=new THREE.Mesh(new THREE.BoxGeometry(.1,1,.03),M({color:0xdfe8f5,metalness:1,roughness:.1,emissive:0x6688ff,emissiveIntensity:.5}));bl.position.y=.6;
@@ -643,7 +673,8 @@ o.style.display='none';o.style.background='';w.st.won++;speak(l,'b');if(sw){awai
 }
 function chooseTarget(os,msg='Who misses a turn?'){return new Promise(res=>{const o=$('ov');o.style.display='flex';o.innerHTML=`<h1>${msg}</h1><div class="grid">${os.map((q,i)=>`<button class="pick" data-i="${i}">${catSVG(q.c)}<br>${q.n}</button>`).join('')}</div><button class="big" id="cx">Cancel</button>`;
 o.querySelector('.grid').addEventListener('scroll',updateSetupScrollHints,{passive:true});o.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{o.style.display='none';res(os[b.dataset.i])});$('cx').onclick=()=>{o.style.display='none';res(null)}})}
-async function land(p){if(p.pos===FIN){win(p);return true}
+function reactToLanding(p){for(const q of P){if(q===p||!q.g)continue;const u=q.g.userData;u.reaction=performance.now()+620;const from=new THREE.Vector3(p.g.position.x-q.g.position.x,0,p.g.position.z-q.g.position.z);if(from.lengthSq()>.01)q.g.rotation.y=Math.atan2(from.x,from.z);u.nextIdle=performance.now()+1800}}
+async function land(p){reactToLanding(p);if(p.pos===FIN){win(p);return true}
 if(p.pos>0)for(const q of P.filter(q=>q!==p&&q.pos===p.pos)){if(q.pos!==p.pos)continue;if(await fight(p,q)===p)return false}
 const t=B[p.pos];
 if(t==='s'){p.st.star++;say('⭐ Star! Pick a Buddy card');await pick(p)}
@@ -658,9 +689,9 @@ else{ignite(p);SFX.fire();say(`🔥 ${p.n} is on fire! −2 on the next roll.`);
 return false}
 function resetTurnCamera(p){if(!p||!p.g)return;fightView=null;over=false;yaw=0;pitch=.88;dist=9;ctgt.set(p.g.position.x,p.g.position.y+.85,p.g.position.z)}
 async function next(){if(!P||!P.length)return;P.forEach(q=>q.usedCard=false);let checked=0;while(checked<P.length){cur=(cur+1)%P.length;const q=P[cur];if(!q.miss)break;checked++;cameraFocus(q);say(`💤 ${q.n} misses a turn!`);speak(q,'b');if(q.frozen)thaw(q);q.miss=false;await sleep(1650)}if(checked>=P.length)cur=(cur+1)%P.length;fightView=null;resetTurnCamera(P[cur]);say(`${P[cur].n}, your go!`);showTurn(P[cur]);save(1)}
-function greet(p){const u=p.g.userData;if(u.gr)return;u.gr=performance.now();u.gy=p.g.rotation.y;const h=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:p.c,metalness:.6,roughness:.35,emissive:p.c,emissiveIntensity:.25}),a=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.4,8),m),f=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),m),th=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.15,8),m);
-a.position.set(-.1,-.2,0);a.rotation.z=-.46;th.position.set(0,.14,0);h.add(a,f,th);h.position.set(.5,1.0,.2);p.g.add(h);const s=spr('👍',1.1);s.position.set(0,2.4,0);p.g.add(s);u.hand=h;u.thumb=s;SFX.star()}
-function endGreet(p){const u=p.g.userData;u.gr=0;p.g.remove(u.hand,u.thumb)}
+function greet(p){const u=p.g.userData;if(u.gr)return;u.gr=performance.now();u.gy=p.g.rotation.y;const h=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:p.c,metalness:.55,roughness:.35,emissive:p.c,emissiveIntensity:.2}),a=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.48,10),m),f=new THREE.Mesh(new THREE.SphereGeometry(.14,14,10),m),th=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.18,8),m);
+a.position.set(-.1,-.2,0);a.rotation.z=-.46;th.position.set(0,.16,0);h.add(a,f,th);h.position.set(.5,1.0,.2);p.g.add(h);const s=spr('👋',1.05);s.position.set(0,2.4,0);p.g.add(s);u.hand=h;u.thumb=s;SFX.star()}
+function endGreet(p){const u=p.g.userData;u.gr=0;if(u.hand){p.g.remove(u.hand);disposeBattleObject(u.hand)}if(u.thumb){p.g.remove(u.thumb);disposeBattleObject(u.thumb)}}
 function showTurn(p){greet(p);speak(p,'t');const b=$('banner');b.innerHTML=`<div class="av" style="width:36px;height:36px">${catSVG(p.c)}</div><span><b style="color:${p.c}">${p.n}${p.cpu?' 🤖':''}</b>, it’s your turn!</span>`;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
 function turnStart(){const p=P[cur];if(!p.cpu||busy)return;setTimeout(()=>cpuPlay(p),1400*SL+400)}
 async function cpuPlay(p){const token=session;if(!P||P[cur]!==p||busy)return;const op=P.filter(q=>q!==p),ok=op.filter(q=>!q.miss),pr=[.4,.85,1][diff],ld=op.reduce((a,b)=>b.pos>a.pos?b:a),hs=op.filter(q=>q.hand.length),H=k=>!p.usedCard&&p.hand.includes(k)&&Math.random()<pr;
@@ -695,7 +726,7 @@ o.classList.remove('setup-screen');o.classList.add('card-screen');o.innerHTML=`<
 o.querySelectorAll('.card').forEach(b=>b.onclick=()=>{if(done)return;done=1;const k=W[Math.random()*W.length|0],rs=shuf(U.filter(x=>x!==k));deck[b.dataset.i]=k;for(let j=0,q=0;j<deck.length;j++)if(j!=b.dataset.i)deck[j]=rs[q++];p.hand.push(k);
 o.querySelectorAll('.card').forEach((c,i)=>{const d=deck[i];c.innerHTML=`${CARDS[d][0]}<small>${CARDS[d][1]}</small><small class="effect">${CARDS[d][2]}</small>`;c.classList.add(c===b?'rev':'dim')});
 $('pk').innerHTML=`<p>You got <b>${CARDS[k][1]}</b> — ${CARDS[k][2]}</p><button class="big" id="go">Continue</button>`;$('go').onclick=()=>{o.style.display='none';o.classList.remove('card-screen');upd();res()}})})}
-function win(p){SFX.win();speak(p,'w');party(p);try{localStorage.removeItem('bt-save')}catch(e){}busy=true;upd();const o=$('ov');o.style.display='flex';o.innerHTML=`<div style="width:110px">${catSVG(p.c)}</div><h1>🏆 ${p.n} wins!</h1>${statsHTML()}<button class="big" onclick="setup()">Play again</button>`}
+function win(p){SFX.win();speak(p,'w');party(p);try{localStorage.removeItem('bt-save')}catch(e){}busy=true;upd();const o=$('ov');o.style.display='flex';const cheers=['🏆 CHAMPION! 🏆','🎉 WHAT A WIN! 🎉','👑 VICTORY! 👑','🌟 SUPERSTAR! 🌟'];o.innerHTML=`<div style="width:126px;filter:drop-shadow(0 8px 16px #0008)">${catSVG(p.c)}</div><h1>${cheers[p.g.userData.winStyle]} </h1><h2 style="margin:0;color:${p.c}">${p.n} wins!</h2>${statsHTML()}<button class="big" onclick="setup()">Play again</button>`}
 function updateSetupScrollHints(){const w=$('ov').querySelector('.grid-scroll'),g=w&&w.querySelector('.grid');if(!w||!g)return;w.classList.toggle('can-up',g.scrollTop>2);w.classList.toggle('can-down',g.scrollTop+g.clientHeight<g.scrollHeight-2)}
 function setup(){$('menu').classList.remove('game-active','bottom-open');$('mlist').classList.remove('open');const o=$('ov');busy=false;fightView=null;o.style.display='flex';o.style.background='';o.classList.remove('card-screen');o.classList.add('setup-screen');
 o.innerHTML=`<div class="setup-heading"><h1>Buddy and Twilight’s<br>Battle Race</h1><div>Choose 2–4 characters, and who plays each one</div></div><div class="grid-scroll"><div class="grid">${CATS.map((c,i)=>`<div><button class="pick ${sel.includes(i)?'sel':''}" data-i="${i}" style="width:100%">${catSVG(c.c)}<br>${c.n}</button><button class="md" data-m="${i}">${mode[i]?'🤖 Computer':'👤 Human'}</button></div>`).join('')}</div><div class="scroll-cue up">▲</div><div class="scroll-cue down">▼ Scroll to see all characters</div></div><div class="setup-actions"><div class="setup-options"><button class="md" id="df" style="max-width:300px">🤖 Computer level: ${DN[diff]}</button>${hasSave()?'<button class="md" id="ld" style="max-width:300px">▶️ Continue saved game</button>':''}<button class="md" id="hp" style="max-width:300px">❓ How to play</button></div><button class="big" id="st">START GAME</button></div><div id="er" style="color:#ff8a8a;min-height:20px"></div>`;
