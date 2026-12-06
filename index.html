@@ -524,7 +524,7 @@ function terrainHeight(x,z){
 }
 function addFantasyScenery(){
  const size=112,segments=112,positions=[],colours=[],indices=[];
- const low=new THREE.Color(0x526f48),mid=new THREE.Color(0x71885a),high=new THREE.Color(0x87906a),moss=new THREE.Color(0x425d43);
+ const low=new THREE.Color(0x356331),mid=new THREE.Color(0x4f7b3d),high=new THREE.Color(0x6d9148),moss=new THREE.Color(0x2d542f);
  for(let iz=0;iz<=segments;iz++)for(let ix=0;ix<=segments;ix++){
   const x=(ix/segments-.5)*size,z=(iz/segments-.5)*size,r=Math.hypot(x,z),n=Math.sin(x*.31+z*.17)*.12+Math.cos(z*.27-x*.13)*.09;
   const y=terrainHeight(x,z)+n*Math.max(0,Math.min(1,(r-10)/18));positions.push(x,y,z);
@@ -553,7 +553,7 @@ function addFantasyScenery(){
   for(let j=0;j<4;j++){const leaf=new THREE.Mesh(fernGeo,fernMats[(i+j)%2]);leaf.position.set(Math.cos(j*1.256)*.28,.36,Math.sin(j*1.256)*.28);leaf.rotation.z=-Math.cos(j*1.256)*.72;leaf.rotation.x=Math.sin(j*1.256)*.72;g.add(leaf)}S.add(g)}
  for(let i=0;i<16;i++){const a=i*Math.PI*2/16+.08,r=43+(i%3)*1.4,x=Math.cos(a)*r,z=Math.sin(a)*r,y=terrainHeight(x,z),g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=a;
   for(let j=0;j<2;j++){const crag=new THREE.Mesh(cragGeo,rockMats[(i+j)%rockMats.length]);crag.position.set((j-1)*1.45,1.1+(j%2)*.7,-.3);crag.scale.set(2.1+(j%2)*.4,2.7+(i%4)*.45,1.55);crag.rotation.set(.08*j,j*.4,.13*j);crag.castShadow=true;g.add(crag)}S.add(g)}
- const grassGeo=new THREE.ConeGeometry(.055,.42,5),grassMat=new THREE.MeshStandardMaterial({color:0x5d8150,roughness:1}),grass=new THREE.InstancedMesh(grassGeo,grassMat,900),dummy=new THREE.Object3D();let made=0,tries=0;
+ const grassGeo=new THREE.ConeGeometry(.055,.42,5),grassMat=new THREE.MeshStandardMaterial({color:0x477b36,roughness:1}),grass=new THREE.InstancedMesh(grassGeo,grassMat,900),dummy=new THREE.Object3D();let made=0,tries=0;
  while(made<900&&tries++<5000){const x=(Math.random()-.5)*76,z=(Math.random()-.5)*76,r=Math.hypot(x,z);if(r<13||r>38||Math.random()<.24)continue;dummy.position.set(x,terrainHeight(x,z)+.17,z);dummy.rotation.set((Math.random()-.5)*.22,Math.random()*Math.PI*2,(Math.random()-.5)*.22);dummy.scale.set(.8+Math.random()*.7,.7+Math.random()*.8,.8+Math.random()*.7);dummy.updateMatrix();grass.setMatrixAt(made++,dummy.matrix)}
  grass.count=made;S.add(grass);
 }
