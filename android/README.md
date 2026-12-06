@@ -70,3 +70,7 @@ The final file must be reachable at `https://grahamreaper2222.github.io/.well-kn
 
 - [Android Trusted Web Activity quick start](https://developer.android.com/develop/ui/views/layout/webapps/guide-trusted-web-activities-version2)
 - [Bubblewrap CLI documentation](https://github.com/GoogleChromeLabs/bubblewrap/tree/main/packages/cli)
+
+## Screen rotation
+
+The web app manifest uses `"orientation": "any"` so the game can follow the device orientation. The separately generated Bubblewrap project also stores its own setting in `twa-manifest.json`. Before rebuilding the installed Android app, set its `orientation` value to `"any"`, then run `bubblewrap build` from the existing `C:\\Users\\Graha\\BuddyBoardAndroid` project folder and install the newly signed APK. Keep the existing keystore and signing key; do not initialise a new project or create a new key for an update.
